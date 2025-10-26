@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate - Zion Impacting FM Radio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #6D28D9;       /* Royal Purple */
+    --secondary: #3B82F6;     /* Sky Blue */
+    --accent: #FBBF24;        /* Gold */
+    --text: #1F2937;
+    --card-bg: rgba(255, 255, 255, 0.2);
+  }
+
+  * {margin:0;padding:0;box-sizing:border-box;}
+  body {
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#EEF2FF,#C7D2FE,#E0E7FF);
+    color:var(--text);
+    overflow-x:hidden;
+  }
+
+  /* HEADER */
+  header {
+    background:rgb(216, 216, 211);
+    backdrop-filter:blur(10px);
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+    z-index:100;
+  }
+  .header-container {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1rem 5%;
+  }
+ .logo h1 {
+    font-size:1.6rem;
+    color:var(--primary);
+  }
+  .logo span {
+    display:block;
+    font-size:0.8rem;
+    color:var(--secondary);
+    font-weight:600;
+  }
+
+  nav ul {
+    list-style:none;
+    display:flex;
+    gap:1.5rem;
+ }
+  nav a {
+    text-decoration:none;
+    color:var(--text);
+    font-weight:600;
+    position:relative;
+  }
+  nav a::after {
+    content:"";
+    position:absolute;
+    bottom:-3px;
+    left:0;
+    width:0%;
+    height:2px;
+    background:var(--secondary);
+    transition:width 0.3s;
+  }
+ nav a:hover::after {width:100%;}
+
+ /* HAMBURGER MENU */
+  .menu-toggle {
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+ }
+  .menu-toggle span {
+    height:3px;
+    width:25px;
+    background:var(--primary);
+    margin:4px 0;
+    border-radius:2px;
+    transition:all 0.3s;
+  }
+
+  /* HERO SECTION */
+  .hero {
+    background:linear-gradient(rgba(109,40,217,0.7),rgba(59,130,246,0.6)),
+      url('https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    color:white;
+    text-align:center;
+    padding:5rem 1.5rem;
+ }
+  .hero h2 {
+    font-size:2.5rem;
+    max-width:700px;
+    margin:auto;
+  }
+  .btn-listen {
+    margin-top:1.5rem;
+    padding:0.9rem 2rem;
+    background:linear-gradient(90deg,var(--secondary),var(--accent));
+    border:none;
+    border-radius:50px;
+    color:white;
+    font-weight:700;
+    font-size:1rem;
+    box-shadow:0 0 15px rgba(251,191,36,0.6);
+    cursor:pointer;
+    transition:transform 0.3s;
+  }
+ .btn-listen:hover {transform:scale(1.05);}
+
+  /* SECTIONS */
+  .container {
+    max-width:1200px;
+    margin:2rem auto;
+    padding:0 1.5rem;
+    display:grid;
+    gap:2rem;
+  }
+ .card {
+    background:var(--card-bg);
+    backdrop-filter:blur(10px);
+    padding:1.5rem;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0.1);
+  }
+  .card h3 {
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:1rem;
+  }
+
+  /* DONATION OPTIONS */
+  .donation-options {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:1.5rem;
+ }
+  .donation-card {
+    background:white;
+    border-radius:15px;
+    padding:1.5rem;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:transform 0.3s;
+  }
+ .donation-card:hover {
+    transform: translateY(-5px);
+  }
+ .donation-icon {
+    font-size:2.5rem;
+    color:var(--primary);
+    margin-bottom:1rem;
+  }
+ .donation-title {
+    font-size:1.2rem;
+    color:var(--primary);
+    margin-bottom:0.5rem;
+ }
+  .donation-amounts {
+    display:flex;
+    justify-content:center;
+    gap:0.5rem;
+    margin:1rem 0;
+    flex-wrap:wrap;
+  }
+  .amount-btn {
+    padding:0.5rem 0.8rem;
+    background:var(--card-bg);
+    border:1px solid var(--primary);
+    border-radius:8px;
+    cursor:pointer;
+    transition:all 0.3s;
+  }
+ .amount-btn:hover, .amount-btn.selected {
+    background:var(--primary);
+    color:white;
+ }
+  .custom-amount {
+    width:100%;
+    padding:0.8rem;
+    margin:0.5rem 0;
+    border:1px solid #D1D5DB;
+    border-radius:8px;
+    text-align:center;
+  }
+  .donate-btn {
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    color:white;
+    border:none;
+    padding:0.8rem 1.5rem;
+    border-radius:50px;
+    font-weight:600;
+    cursor:pointer;
+    width:100%;
+    margin-top:1rem;
+    transition:transform 0.3s;
+  }
+ .donate-btn:hover {
+    transform:scale(1.05);
+  }
+
+  /* FOOTER */
+  footer {
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    color:white;
+    text-align:center;
+    padding:1.5rem;
+    margin-top:3rem;
+  }
+
+  .footer-links a {
+    color:white;
+    margin:0 0.5rem;
+    text-decoration:none;
+    font-weight:600;
+  }
+
+  /* RESPONSIVE DESIGN */
+  @media(max-width:900px){
+    nav ul {
+      flex-direction:column;
+      position:absolute;
+      top:70px;
+      left:0;
+      width:100%;
+      background:rgba(255,255,0.95);
+      text-align:center;
+      display:none;
+    }
+    nav ul.active {display:flex;}
+    .menu-toggle {display:flex;}
+  }
+
+  @media(max-width:600px){
+    .hero h2{font-size:1.8rem;}
+    .btn-listen{font-size:0.9rem;}
+    .container {padding:0 1rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+ <div class="header-container">
+    <div class="logo">
+      <h1>ZION IMPACTING</h1>
+      <span>FM RADIO 100.1</span>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span><span></span>
+    </div>
+
+    <nav>
+      <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="#">Media</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+ <h2>Support Our Mission</h2>
+  <button class="btn-listen">🔊 Listen Live</button>
+</section>
+
+<div class="container">
+  <div class="card">
+    <h3>HOW TO DONATE</h3>
+    <p>Your generous donations help us continue broadcasting hope, faith, and inspiration to communities around the world. Every contribution makes a difference in expanding our reach and impact.</p>
+  </div>
+  
+  <div class="card">
+    <h3>MAKE A DONATION</h3>
+    <div class="donation-options">
+      <div class="donation-card">
+        <div class="donation-icon">💳</div>
+        <h4 class="donation-title">Online Donation</h4>
+        <p>Secure and instant donation via our online platform</p>
+        <div class="donation-amounts">
+          <button class="amount-btn">$10</button>
+          <button class="amount-btn">$25</button>
+          <button class="amount-btn">$50</button>
+          <button class="amount-btn">$100</button>
+        </div>
+        <input type="number" class="custom-amount" placeholder="Custom Amount">
+        <button class="donate-btn">Donate Now</button>
+      </div>
+      
+      <div class="donation-card">
+        <div class="donation-icon">📱</div>
+        <h4 class="donation-title">Mobile Money</h4>
+        <p>Donate via M-Pesa or other mobile payment systems</p>
+        <p style="margin:1rem 0;"><strong>Paybill Number:</strong><br>123456</p>
+        <p><strong>Account:</strong> ZIONRADIO</p>
+        <button class="donate-btn">Send Money</button>
+      </div>
+      
+      <div class="donation-card">
+        <div class="donation-icon">🏦</div>
+        <h4 class="donation-title">Bank Transfer</h4>
+        <p>Direct bank transfer to our account</p>
+        <p style="margin:1rem 0;"><strong>Bank:</strong> Example Bank</p>
+        <p><strong>Account Number:</strong> 123456789</p>
+        <p><strong>Account Name:</strong> Zion Impacting FM</p>
+        <button class="donate-btn">Transfer Funds</button>
+      </div>
+    </div>
+  
+  <div class="card">
+    <h3>WAYS YOUR GIFT HELPS</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;">
+      <div style="padding:1rem;">
+        <h4 style="color:var(--primary);margin-bottom:0.5rem;">Equipment Upgrade</h4>
+        <p>Help us acquire better broadcasting equipment for clearer transmission.</p>
+      </div>
+      <div style="padding:1rem;">
+        <h4 style="color:var(--primary);margin-bottom:0.5rem;">Program Expansion</h4>
+        <p>Support the creation of new programs that reach more communities.</p>
+      </div>
+      <div style="padding:1rem;">
+        <h4 style="color:var(--primary);margin-bottom:0.5rem;">Community Outreach</h4>
+        <p>Enable us to organize events and activities that impact lives directly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+ <div class="footer-links">
+    <a href="index.html">Home</a> | 
+    <a href="programs.html">Programs</a> | 
+    <a href="#">About</a> | 
+    <a href="donate.html">Donate</a>
+  </div>
+  <p style="margin-top:1rem;">© 2025 Zion Impacting FM Radio — Inspiring Lives Globally.</p>
+</footer>
+
+<script>
+ // Mobile menu toggle
+ const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+  
+  // Listen Live button functionality
+  document.querySelector('.btn-listen').addEventListener('click', () => {
+    alert('Tuning in to Zion Impacting FM 100.1!');
+  });
+  
+  // Donation amount selection
+ const amountBtns = document.querySelectorAll('.amount-btn');
+  amountBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      amountBtns.forEach(b => b.classList.remove('selected'));
+      if(!btn.classList.contains('amount-btn')) return;
+      btn.classList.add('selected');
+    });
+  });
+  
+  // Donate button functionality
+ const donateBtns = document.querySelectorAll('.donate-btn');
+  donateBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      alert('Thank you for your generous donation to Zion Impacting FM Radio!');
+    });
+  });
+</script>
+
+</body>
+</html>

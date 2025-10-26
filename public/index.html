@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zion Impacting FM Radio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- COLOUR PALETTE ---------- */
+:root{
+  --blue-900:#1E3A8A;   /* deep navy */
+  --blue-700:#2563EB;   /* primary blue */
+  --blue-100:#DBEAFE;   /* very light blue */
+  --white:#FFFFFF;
+  --gray-800:#1F2937;
+  --gray-200:#E5E7EB;
+  --card-bg:rgba(255,255,255,0.85);
+}
+
+/* ---------- RESET & BASE ---------- */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#F8FAFC;
+  color:var(--gray-800);
+  line-height:1.6;
+}
+
+/* ---------- HEADER ---------- */
+header{
+  background:var(--white);
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.header-container{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 5%;
+  max-width:1400px;
+  margin:auto;
+}
+.logo h1{
+  font-size:1.6rem;
+  color:var(--blue-900);
+}
+.logo span{
+  display:block;
+  font-size:0.85rem;
+  color:var(--blue-700);
+  font-weight:600;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:1.8rem;
+}
+nav a{
+  text-decoration:none;
+  color:var(--gray-800);
+  font-weight:600;
+  position:relative;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0; bottom:-4px;
+  width:0; height:2px;
+  background:var(--blue-700);
+  transition:width .3s;
+}
+nav a:hover::after{width:100%;}
+
+/* ---------- HAMBURGER ---------- */
+.menu-toggle{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+}
+.menu-toggle span{
+  width:26px;height:3px;
+  background:var(--blue-900);
+  margin:4px 0;
+  border-radius:2px;
+  transition:transform .3s,opacity .3s;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  background:url('https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=1600&q=80')
+           center/cover no-repeat;
+  background-color:rgba(30,58,138,0.75);
+  background-blend-mode:multiply;
+  color:var(--white);
+  text-align:center;
+  padding:5rem 1.5rem;
+}
+.hero h2{
+  font-size:2.5rem;
+  max-width:720px;
+  margin:auto;
+}
+.btn-listen{
+  margin-top:1.5rem;
+  padding:0.9rem 2.2rem;
+  background:var(--blue-700);
+  border:none;
+  border-radius:50px;
+  color:var(--white);
+  font-weight:700;
+  font-size:1rem;
+  cursor:pointer;
+  transition:background .3s,transform .2s;
+}
+.btn-listen:hover{
+  background:var(--blue-900);
+  transform:scale(1.05);
+}
+
+/* ---------- CONTAINER & CARDS ---------- */
+.container{
+  max-width:1200px;
+  margin:2rem auto;
+  padding:0 1.5rem;
+  display:grid;
+  gap:2rem;
+}
+.card{
+  background:var(--card-bg);
+  backdrop-filter:blur(8px);
+  padding:1.5rem;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.06);
+}
+.card h3{
+  color:var(--blue-900);
+  margin-bottom:0.8rem;
+  font-size:1.2rem;
+}
+
+/* ---------- PROGRAM GRID ---------- */
+.program-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1rem;
+}
+.program-item{
+  height:110px;
+  border-radius:10px;
+  background:#E0F2FE;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--blue-900);
+  font-weight:600;
+  text-align:center;
+  padding:0.5rem;
+  transition:background .3s;
+}
+.program-item:hover{
+  background:var(--blue-100);
+}
+
+/* ---------- BOTTOM ROW ---------- */
+.bottom-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;
+}
+.schedule-item{
+  background:var(--white);
+  padding:0.75rem 1rem;
+  border-left:4px solid var(--blue-700);
+  border-radius:6px;
+  margin-bottom:0.5rem;
+}
+.podcast-item{
+  position:relative;
+  height:180px;
+  border-radius:12px;
+  overflow:hidden;
+  background:url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80')
+           center/cover;
+}
+.play-icon{
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:60px; height:60px;
+  background:var(--blue-700);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--white);
+  font-size:1.6rem;
+  cursor:pointer;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:0.5rem;
+}
+.gallery-item{
+  height:80px;
+  border-radius:8px;
+  background:#E5E7EB;
+  background-size:cover;
+  background-position:center;
+}
+
+/* ---------- INTERACTIVE & BLOG ---------- */
+.interactive-blog{
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:1.5rem;
+}
+.btn-interactive,.donate-btn{
+  background:var(--blue-700);
+  color:var(--white);
+  border:none;
+  border-radius:50px;
+  padding:0.8rem 1.5rem;
+  margin-bottom:0.8rem;
+  font-weight:600;
+  cursor:pointer;
+  width:100%;
+  transition:background .3s;
+}
+.btn-interactive:hover,.donate-btn:hover{
+  background:var(--blue-900);
+}
+.blog-post{
+  background:var(--white);
+  padding:1rem;
+  border-radius:8px;
+  border-left:4px solid var(--blue-700);
+  margin-bottom:0.8rem;
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+  background:var(--blue-900);
+  color:var(--white);
+  text-align:center;
+  padding:2rem 1rem;
+  margin-top:3rem;
+}
+.footer-links a{
+  color:var(--white);
+  margin:0 0.6rem;
+  text-decoration:none;
+  font-weight:600;
+}
+.footer-links a:hover{ text-decoration:underline; }
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  .interactive-blog{grid-template-columns:1fr;}
+  nav ul{
+    position:absolute;
+    top:70px; left:0; right:0;
+    background:var(--white);
+    flex-direction:column;
+    padding:1rem 0;
+    display:none;
+  }
+  nav ul.active{display:flex;}
+  .menu-toggle{display:flex;}
+}
+@media(max-width:600px){
+  .hero h2{font-size:1.9rem;}
+  .btn-listen{font-size:0.95rem;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <h1>ZION IMPACTING</h1>
+      <span>FM RADIO 100.1</span>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+
+    <nav>
+      <ul id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="prog.html">Programs</a></li>
+        <li><a href="media.html">Media</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h2>Lighting the World with Hope & Worship</h2>
+  <button class="btn-listen">Listen Live</button>
+</section>
+
+<div class="container">
+  <div class="card">
+    <h3>OUR MISSION</h3>
+    <p>To transform nations through the power of faith-filled broadcasting, uplifting music, and impactful messages that draw people closer to God.</p>
+  </div>
+
+  <div class="card">
+    <h3>FEATURED PROGRAMS</h3>
+    <div class="program-grid">
+      <div class="program-item">Awakening the Sleeping Giant</div>
+      <div class="program-item">Open Heaven</div>
+      <div class="program-item">Gospel Vibe</div>
+      <div class="program-item">Wagalatia</div>
+      <div class="program-item">Gombo la Chuo</div>
+      <div class="program-item">Mlo Faafu</div>
+      <div class="program-item">Save My Marriage</div>
+    </div>
+  </div>
+</div>
+
+<div class="container bottom-row">
+  <div class="card">
+    <h3>DAILY SCHEDULE</h3>
+    <div class="schedule-item">6:00 AM – Morning Prayer</div>
+    <div class="schedule-item">9:00 AM – Bible Study</div>
+    <div class="schedule-item">12:00 PM – Lunchtime Praise</div>
+    <div class="schedule-item">6:00 PM – Evening Worship</div>
+  </div>
+
+  <div class="card">
+    <h3>PODCAST</h3>
+    <div class="podcast-item">
+      <div class="play-icon">Play</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>PHOTO GALLERY</h3>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background-image:url('shallow-focus-shot-male-praying.jpg');"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80');"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1574169208507-84376144848b?auto=format&fit=crop&w=800&q=80');"></div>
+      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80');"></div>
+    </div>
+  </div>
+</div>
+
+<div class="container interactive-blog">
+  <div class="card">
+    <h3>INTERACT</h3>
+    <button class="btn-interactive">Prayer Request</button>
+    <button class="btn-interactive">Contact Us</button>
+  </div>
+
+  <div class="card">
+    <h3>BLOG UPDATES</h3>
+    <div class="blog-post">
+      <h4>Finding Peace in Turbulent Times</h4>
+      <p>Discover how faith and worship can restore peace in your heart and home.</p>
+    </div>
+    <div class="blog-post">
+      <h4>Faith Beyond Limits</h4>
+      <p>Learn the secret to building unshakeable belief that overcomes every obstacle.</p>
+    </div>
+    <button class="donate-btn">Support Our Mission</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a> |
+    <a href="prog.html">Programs</a> |
+    <a href="#">About</a> |
+    <a href="donate.html">Donate</a>
+  </div>
+  <p style="margin-top:1rem;">© 2025 Zion Impacting FM Radio — Inspiring Lives Globally.</p>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks   = document.getElementById('nav-links');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+</script>
+
+</body>
+</html>
