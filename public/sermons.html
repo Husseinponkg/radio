@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sermons - Zion Impact FM 100.1</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* ======= Updated Color Variables ======= */
+    :root {
+      --governor-bay: #293ba5;
+      --cream-can: #f4d26a;
+      --chilean-fire: #f58505;
+      --chambray: #33488d;
+      --fire-bush: #e39d37;
+      --putty: #e9cf96;
+      --wild-blue-yonder: #6d7ab3;
+      --wistful: #a8b1d6;
+      --cerulean-blue: #2e43d0;
+      
+      /* Reassigning for consistency */
+      --primary: #293ba5;        /* governor-bay - main blue */
+      --secondary: #f4d26a;      /* cream-can - gold/yellow */
+      --accent: #f58505;         /* chilean-fire - orange accent */
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --text-light: #ffffff;
+      --text-dark: #333333;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    /* ======= Base Styles ======= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.9)),
+                  url('./img/l.jpg') center/cover no-repeat fixed;
+      color: var(--text-light);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ======= Header ======= */
+    .header {
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--chambray));
+      padding: 15px 20px;
+      border-bottom: 3px solid var(--secondary);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M50,10 C70,10 85,25 85,45 C85,65 70,80 50,80 C30,80 15,65 15,45 C15,25 30,10 50,10 Z" fill="white"/></svg>');
+      background-size: 50px;
+    }
+
+    .header img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-right: 15px;
+      box-shadow: 0 0 15px rgba(244, 210, 106, 0.5);
+      border: 2px solid var(--secondary);
+      z-index: 1;
+    }
+
+    .title {
+      text-align: center;
+      z-index: 1;
+      flex: 1;
+      margin-right: 95px;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      margin: 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      letter-spacing: 1px;
+      color: var(--light);
+    }
+
+    .header h3 {
+      font-weight: 400;
+      color: var(--secondary);
+      font-style: italic;
+      margin-top: 3px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      font-size: 0.9rem;
+    }
+
+    /* ======= Navigation ======= */
+    .navbar {
+      background: rgba(41, 59, 165, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid var(--secondary);
+      padding: 8px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .menu-button {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--secondary);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 150px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .menu-button:hover {
+      background: var(--secondary);
+      color: var(--dark);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(244, 210, 106, 0.3);
+    }
+
+    .menu-button i {
+      font-size: 1.1rem;
+    }
+
+    /* ======= Main Content ======= */
+    .main-content {
+      flex: 1;
+      padding: 30px 15px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ======= Page Header ======= */
+    .page-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .page-header h1 {
+      color: var(--secondary);
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .page-header p {
+      font-size: 1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--wistful);
+    }
+
+    /* ======= Filter Tabs ======= */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .tab-button {
+      background: rgba(41, 59, 165, 0.85);
+      border: 2px solid var(--secondary);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .tab-button.active,
+    .tab-button:hover {
+      background: var(--secondary);
+      color: var(--dark);
+    }
+
+    /* ======= Sermon Sections ======= */
+    .sermon-section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      color: var(--secondary);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--secondary);
+    }
+
+    .section-title i {
+      font-size: 1.6rem;
+    }
+
+    /* ======= Sermon Grid ======= */
+    .sermon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .sermon-card {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid var(--secondary);
+    }
+
+    .sermon-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(244, 210, 106, 0.2);
+    }
+
+    .sermon-thumbnail {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .sermon-content {
+      padding: 20px;
+    }
+
+    .sermon-title {
+      color: var(--secondary);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .sermon-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      font-size: 0.85rem;
+      color: var(--wistful);
+    }
+
+    .sermon-preacher {
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .sermon-description {
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .sermon-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--fire-bush);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--secondary);
+      color: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    /* ======= Audio Player ======= */
+    .audio-player {
+      background: rgba(51, 72, 141, 0.9);
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .play-btn {
+      background: var(--secondary);
+      color: var(--dark);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .player-info {
+      flex: 1;
+    }
+
+    .player-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 5px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress {
+      width: 30%;
+      height: 100%;
+      background: var(--secondary);
+      border-radius: 2px;
+    }
+
+    /* ======= Featured Sermon ======= */
+    .featured-sermon {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 40px;
+      border: 2px solid var(--secondary);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .featured-content h2 {
+      color: var(--secondary);
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .featured-content .sermon-meta {
+      margin-bottom: 20px;
+    }
+
+    .featured-video {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .featured-video img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    /* ======= Preachers Section ======= */
+    .preachers-section {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 40px;
+      border: 1px solid var(--secondary);
+    }
+
+    .preachers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .preacher-card {
+      text-align: center;
+      padding: 20px;
+      background: rgba(51, 72, 141, 0.9);
+      border-radius: 10px;
+      transition: var(--transition);
+    }
+
+    .preacher-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(244, 210, 106, 0.2);
+    }
+
+    .preacher-image {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 15px;
+      border: 2px solid var(--secondary);
+    }
+
+    .preacher-name {
+      color: var(--secondary);
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+
+    .preacher-role {
+      color: var(--wistful);
+      font-size: 0.9rem;
+    }
+
+    /* ======= Footer ======= */
+    footer {
+      background: linear-gradient(135deg, var(--primary), var(--chambray));
+      text-align: center;
+      padding: 15px;
+      font-size: 0.85rem;
+      margin-top: 30px;
+      border-top: 2px solid var(--secondary);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 8px;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    /* ======= Media Queries ======= */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .header img {
+        margin-right: 0;
+        margin-bottom: 10px;
+      }
+      
+      .title {
+        margin-right: 0;
+      }
+      
+      .nav-container {
+        flex-direction: column;
+        gap: 10px;
+        padding: 8px;
+      }
+      
+      .menu-button {
+        min-width: 180px;
+        width: 100%;
+        max-width: 280px;
+      }
+      
+      .sermon-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .featured-sermon {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .filter-tabs {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <img src="./img/z.jpeg" alt="Zion Impact FM Logo">
+    <div class="title">
+      <h1>ZION IMPACT FM 100.1</h1>
+      <h3><sub>SEEKING GOD TO IMPACT NATIONS</sub></h3>
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="menu-button">
+        <i class="fas fa-home"></i>
+        Back to Home
+      </a>
+      
+      <a href="about.html" class="menu-button">
+        <i class="fas fa-info-circle"></i>
+        About Us
+      </a>
+      
+      <a href="programs.html" class="menu-button">
+        <i class="fas fa-broadcast-tower"></i>
+        Our Programs
+      </a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <!-- Page Header -->
+    <section class="page-header">
+      <h1>Spiritual Nourishment</h1>
+      <p>Access our library of powerful sermons and teachings to strengthen your faith and deepen your relationship with God.</p>
+    </section>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="tab-button active">All Sermons</button>
+      <button class="tab-button">Audio Sermons</button>
+      <button class="tab-button">Video Sermons</button>
+      <button class="tab-button">Recent</button>
+      <button class="tab-button">Most Popular</button>
+    </div>
+
+    <!-- Featured Sermon -->
+    <section class="featured-sermon">
+      <div class="featured-content">
+        <h2>Featured: The Power of Faith in Difficult Times</h2>
+        <div class="sermon-meta">
+          <span class="sermon-preacher">Apostle Trice Shumbusho</span>
+          <span>March 15, 2024</span>
+        </div>
+        <p class="sermon-description">Discover how to activate your faith during challenging seasons and experience God's supernatural intervention in every area of your life.</p>
+        <div class="sermon-actions">
+          <a href="#" class="btn btn-primary">
+            <i class="fas fa-play"></i>
+            Watch Now
+          </a>
+          <a href="#" class="btn btn-secondary">
+            <i class="fas fa-download"></i>
+            Download
+          </a>
+        </div>
+      </div>
+      <div class="featured-video">
+        <img src="./img/h.jpg" alt="Featured Sermon">
+      </div>
+    </section>
+
+    <!-- Audio Sermons -->
+    <section class="sermon-section">
+      <h2 class="section-title"><i class="fas fa-headphones"></i> Audio Sermons</h2>
+      <div class="sermon-grid">
+        <!-- Sermon 1 -->
+        <div class="sermon-card">
+          <div class="sermon-content">
+            <h3 class="sermon-title">Walking in Divine Purpose</h3>
+            <div class="sermon-meta">
+              <span class="sermon-preacher">Pastor Benard Mang'eni</span>
+              <span>45 min</span>
+            </div>
+            <p class="sermon-description">Learn how to discover and walk in your God-given purpose with confidence and clarity.</p>
+            
+            <div class="audio-player">
+              <div class="player-controls">
+                <div class="play-btn">
+                  <i class="fas fa-play"></i>
+                </div>
+                <div class="player-info">
+                  <div class="player-title">Walking in Divine Purpose</div>
+                  <div class="progress-bar">
+                    <div class="progress"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="sermon-actions">
+              <a href="#" class="btn btn-secondary">
+                <i class="fas fa-download"></i>
+                Download
+              </a>
+              <a href="#" class="btn btn-secondary">
+                <i class="fas fa-share"></i>
+                Share
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sermon 2 -->
+        <div class="sermon-card">
+          <div class="sermon-content">
+            <h3 class="sermon-title">Building a Godly Family</h3>
+            <div class="sermon-meta">
+              <span class="sermon-preacher">Matilda Mlay</span>
+              <span>38 min</span>
+            </div>
+            <p class="sermon-description">Biblical principles for establishing a strong, God-centered family foundation.</p>
+            
+            <div class="audio-player">
+              <div class="player-controls">
+                <div class="play-btn">
+                  <i class="fas fa-play"></i>
+                </div>
+                <div class="player-info">
+                  <div class="player-title">Building a Godly Family</div>
+                  <div class="progress-bar">
+                    <div class="progress"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="sermon-actions">
+              <a href="#" class="btn btn-secondary">
+                <i class="fas fa-download"></i>
+                Download
+              </a>
+              <a href="#" class="btn btn-secondary">
+                <i class="fas fa-share"></i>
+                Share
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sermon 3 -->
+        <div class="sermon-card">
+          <div class="sermon-content">
+            <h3 class="sermon-title">Overcoming Financial Struggles</h3>
+            <div class="sermon-meta">
+              <span class="sermon-preacher">Christopher Kimaro</span>
+              <span>52 min</span>
+            </div>
+            <p class="sermon-description">God's principles for financial breakthrough and stewardship.</p>
+            
+            <div class="audio-player">
+              <div class="player-controls">
+                <div class="play-btn">
+                  <i class="fas fa-play"></i>
+                </div>
+                <div class="player-info">
+                  <div class="player-title">Overcoming Financial Struggles</div>
+                  <div class="progress-bar">
+                    <div class="progress"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="sermon-actions">
+              <a href="#" class="btn btn-secondary">
+                <i class="fas fa-download"></i>
+                Download
+              </a>
+              <a href="#" class="btn btn-secondary">
+                <i class="fas fa-share"></i>
+                Share
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Sermons -->
+    <section class="sermon-section">
+      <h2 class="section-title"><i class="fas fa-video"></i> Video Sermons</h2>
+      <div class="sermon-grid">
+        <!-- Video 1 -->
+        <div class="sermon-card">
+          <img src="./img/g.jpg" alt="Video Thumbnail" class="sermon-thumbnail">
+          <div class="sermon-content">
+            <h3 class="sermon-title">The Healing Power of God</h3>
+            <div class="sermon-meta">
+              <span class="sermon-preacher">Apostle Trice Shumbusho</span>
+              <span>1:05:22</span>
+            </div>
+            <p class="sermon-description">Experience God's healing power in your body, mind, and emotions through this powerful teaching.</p>
+            <div class="sermon-actions">
+              <a href="#" class="btn btn-primary">
+                <i class="fas fa-play"></i>
+                Watch
+              </a>
+              <a href="#" class="btn btn-secondary">
+                <i class="fab fa-youtube"></i>
+                YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="sermon-card">
+          <img src="./img/f.jpg" alt="Video Thumbnail" class="sermon-thumbnail">
+          <div class="sermon-content">
+            <h3 class="sermon-title">Spiritual Warfare</h3>
+            <div class="sermon-meta">
+              <span class="sermon-preacher">Pastor Benard Mang'eni</span>
+              <span>48:15</span>
+            </div>
+            <p class="sermon-description">Learn how to effectively engage in spiritual warfare and claim victory in every battle.</p>
+            <div class="sermon-actions">
+              <a href="#" class="btn btn-primary">
+                <i class="fas fa-play"></i>
+                Watch
+              </a>
+              <a href="#" class="btn btn-secondary">
+                <i class="fab fa-youtube"></i>
+                YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video 3 -->
+        <div class="sermon-card">
+          <img src="./img/b.jpg" alt="Video Thumbnail" class="sermon-thumbnail">
+          <div class="sermon-content">
+            <h3 class="sermon-title">Women of Purpose</h3>
+            <div class="sermon-meta">
+              <span class="sermon-preacher">Matilda Mlay</span>
+              <span>42:30</span>
+            </div>
+            <p class="sermon-description">Empowering women to discover and fulfill their God-given purpose and destiny.</p>
+            <div class="sermon-actions">
+              <a href="#" class="btn btn-primary">
+                <i class="fas fa-play"></i>
+                Watch
+              </a>
+              <a href="#" class="btn btn-secondary">
+                <i class="fab fa-youtube"></i>
+                YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preachers Section -->
+    <section class="preachers-section">
+      <h2 class="section-title"><i class="fas fa-user-friends"></i> Our Preachers</h2>
+      <div class="preachers-grid">
+        <div class="preacher-card">
+          <img src="./img/h.jpg" alt="Apostle Trice Shumbusho" class="preacher-image">
+          <h3 class="preacher-name">Apostle Trice Shumbusho</h3>
+          <p class="preacher-role">Founder & Senior Pastor</p>
+        </div>
+        
+        <div class="preacher-card">
+          <img src="./img/b.jpg" alt="Pastor Benard Mang'eni" class="preacher-image">
+          <h3 class="preacher-name">Pastor Benard Mang'eni</h3>
+          <p class="preacher-role">Program Director</p>
+        </div>
+        
+        <div class="preacher-card">
+          <img src="./img/j.jpg" alt="Matilda Mlay" class="preacher-image">
+          <h3 class="preacher-name">Matilda Mlay</h3>
+          <p class="preacher-role">Family Ministry</p>
+        </div>
+        
+        <div class="preacher-card">
+          <img src="./img/e.jpg" alt="Christopher Kimaro" class="preacher-image">
+          <h3 class="preacher-name">Christopher Kimaro</h3>
+          <p class="preacher-role">Evangelism Director</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 Zion Impact FM 100.1 — All Rights Reserved</p>
+      <p>"Seeking God to Impact Nations" - Zion City Church</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-spotify"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tab functionality
+    document.querySelectorAll('.tab-button').forEach(button => {
+      button.addEventListener('click', function() {
+        document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Audio player functionality
+    document.querySelectorAll('.play-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        const icon = this.querySelector('i');
+        if (icon.classList.contains('fa-play')) {
+          icon.classList.remove('fa-play');
+          icon.classList.add('fa-pause');
+        } else {
+          icon.classList.remove('fa-pause');
+          icon.classList.add('fa-play');
+        }
+      });
+    });
+
+    // Featured video play
+    document.querySelector('.featured-video').addEventListener('click', function() {
+      alert('Opening featured sermon video...');
+    });
+  </script>
+</body>
+</html>

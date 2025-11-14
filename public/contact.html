@@ -1,359 +1,716 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Us - Zion Impacting FM Radio</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --primary: #6D28D9;       /* Royal Purple */
-    --secondary: #3B82F6;     /* Sky Blue */
-    --accent: #FBBF24;        /* Gold */
-    --text: #1F2937;
-    --card-bg: rgba(255, 255, 255, 0.2);
-  }
-
-  * {margin:0;padding:0;box-sizing:border-box;}
-  body {
-    font-family:'Poppins',sans-serif;
-    background:linear-gradient(135deg,#EEF2FF,#C7D2FE,#E0E7FF);
-    color:var(--text);
-    overflow-x:hidden;
-  }
-
-  /* HEADER */
-  header {
-    background:rgb(215, 215, 212);
-    backdrop-filter:blur(10px);
-    box-shadow:0 2px 10px rgba(0,0,0,0.1);
-    position:sticky;
-    top:0;
-    z-index:100;
-  }
-  .header-container {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:1rem 5%;
-  }
- .logo h1 {
-    font-size:1.6rem;
-    color:var(--primary);
-  }
-  .logo span {
-    display:block;
-    font-size:0.8rem;
-    color:var(--secondary);
-    font-weight:600;
- }
-
-  nav ul {
-    list-style:none;
-    display:flex;
-    gap:1.5rem;
- }
-  nav a {
-    text-decoration:none;
-    color:var(--text);
-    font-weight:600;
-    position:relative;
- }
-  nav a::after {
-    content:"";
-    position:absolute;
-    bottom:-3px;
-    left:0;
-    width:0%;
-    height:2px;
-    background:var(--secondary);
-    transition:width 0.3s;
-  }
-  nav a:hover::after {width:100%;}
-
- /* HAMBURGER MENU */
-  .menu-toggle {
-    display:none;
-    flex-direction:column;
-    cursor:pointer;
- }
-  .menu-toggle span {
-    height:3px;
-    width:25px;
-    background:var(--primary);
-    margin:4px 0;
-    border-radius:2px;
-    transition:all 0.3s;
-  }
-
-  /* HERO SECTION */
-  .hero {
-    background:linear-gradient(rgba(109,40,217,0.7),rgba(59,130,246,0.6)),
-      url('https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-    color:white;
-    text-align:center;
-    padding:5rem 1.5rem;
-  }
-  .hero h2 {
-    font-size:2.5rem;
-    max-width:700px;
-    margin:auto;
-  }
-  .btn-listen {
-    margin-top:1.5rem;
-    padding:0.9rem 2rem;
-    background:linear-gradient(90deg,var(--secondary),var(--accent));
-    border:none;
-    border-radius:50px;
-    color:white;
-    font-weight:700;
-    font-size:1rem;
-    box-shadow:0 0 15px rgba(251,191,36,0.6);
-    cursor:pointer;
-    transition:transform 0.3s;
-  }
-  .btn-listen:hover {transform:scale(1.05);}
-
-  /* SECTIONS */
-  .container {
-    max-width:1200px;
-    margin:2rem auto;
-    padding:0 1.5rem;
-    display:grid;
-    gap:2rem;
-  }
- .card {
-    background:var(--card-bg);
-    backdrop-filter:blur(10px);
-    padding:1.5rem;
-    border-radius:15px;
-    box-shadow:0 5px 20px rgba(0,0,0,0.1);
-  }
-  .card h3 {
-    background:linear-gradient(90deg,var(--primary),var(--secondary));
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-    margin-bottom:1rem;
-  }
-
- /* CONTACT FORM */
-  .contact-form {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:1rem;
-  }
- .form-group {
-    margin-bottom:1rem;
-  }
- .form-group.full {
-    grid-column:span 2;
-  }
-  label {
-    display:block;
-    margin-bottom:0.3rem;
-    font-weight:600;
-    color:var(--primary);
-  }
-  input, textarea {
-    width:100%;
-    padding:0.8rem;
-    border:1px solid #D1D5DB;
-    border-radius:8px;
-    font-family:'Poppins',sans-serif;
-  }
-  textarea {
-    height:120px;
-    resize:vertical;
- }
-  button[type="submit"] {
-    background:linear-gradient(90deg,var(--primary),var(--secondary));
-    color:white;
-    border:none;
-    padding:1rem 2rem;
-    border-radius:50px;
-    font-weight:600;
-    cursor:pointer;
-    transition:transform 0.3s;
-  }
-  button[type="submit"]:hover {
-    transform:scale(1.05);
-  }
-
-  /* CONTACT INFO */
-  .contact-info {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:1.5rem;
-    margin-top:1.5rem;
-  }
-  .info-item {
-    text-align:center;
-    padding:1rem;
-  }
- .info-icon {
-    font-size:2rem;
-    color:var(--primary);
-    margin-bottom:0.5rem;
- }
-  .info-text {
-    font-weight:600;
-    color:var(--text);
-  }
-
-  /* FOOTER */
-  footer {
-    background:linear-gradient(90deg,var(--primary),var(--secondary));
-    color:white;
-    text-align:center;
-    padding:1.5rem;
-    margin-top:3rem;
-  }
-
- .footer-links a {
-    color:white;
-    margin:0 0.5rem;
-    text-decoration:none;
-    font-weight:600;
-  }
-
-  /* RESPONSIVE DESIGN */
-  @media(max-width:900px){
-    nav ul {
-      flex-direction:column;
-      position:absolute;
-      top:70px;
-      left:0;
-      width:100%;
-      background:rgba(255,255,0.95);
-      text-align:center;
-      display:none;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Zion Impact FM 100.1</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* ======= Updated Color Variables ======= */
+    :root {
+      --governor-bay: #293ba5;
+      --cream-can: #f4d26a;
+      --chilean-fire: #f58505;
+      --chambray: #33488d;
+      --fire-bush: #e39d37;
+      --putty: #e9cf96;
+      --wild-blue-yonder: #6d7ab3;
+      --wistful: #a8b1d6;
+      --cerulean-blue: #2e43d0;
+      
+      /* Reassigning for consistency */
+      --primary: #293ba5;        /* governor-bay - main blue */
+      --secondary: #f4d26a;      /* cream-can - gold/yellow */
+      --accent: #f58505;         /* chilean-fire - orange accent */
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --text-light: #ffffff;
+      --text-dark: #333333;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
     }
-    nav ul.active {display:flex;}
-    .menu-toggle {display:flex;}
+
+    /* ======= Base Styles ======= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.9)),
+                  url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat fixed;
+      color: var(--text-light);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ======= Header ======= */
+    .header {
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--chambray));
+      padding: 15px 20px;
+      border-bottom: 3px solid var(--secondary);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M50,10 C70,10 85,25 85,45 C85,65 70,80 50,80 C30,80 15,65 15,45 C15,25 30,10 50,10 Z" fill="white"/></svg>');
+      background-size: 50px;
+    }
+
+    .header img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-right: 15px;
+      box-shadow: 0 0 15px rgba(244, 210, 106, 0.5);
+      border: 2px solid var(--secondary);
+      z-index: 1;
+    }
+
+    .title {
+      text-align: center;
+      z-index: 1;
+      flex: 1;
+      margin-right: 95px;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      margin: 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      letter-spacing: 1px;
+      color: var(--light);
+    }
+
+    .header h3 {
+      font-weight: 400;
+      color: var(--secondary);
+      font-style: italic;
+      margin-top: 3px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      font-size: 0.9rem;
+    }
+
+    /* ======= Navigation ======= */
+    .navbar {
+      background: rgba(41, 59, 165, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid var(--secondary);
+      padding: 8px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .menu-button {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--secondary);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 150px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .menu-button:hover {
+      background: var(--secondary);
+      color: var(--dark);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(244, 210, 106, 0.3);
+    }
+
+    .menu-button i {
+      font-size: 1.1rem;
+    }
+
+    /* ======= Main Content ======= */
+    .main-content {
+      flex: 1;
+      padding: 30px 15px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ======= Page Header ======= */
+    .page-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .page-header h1 {
+      color: var(--secondary);
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .page-header p {
+      font-size: 1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--wistful);
+    }
+
+    /* ======= Contact Sections ======= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .contact-section {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--secondary);
+      transition: var(--transition);
+    }
+
+    .contact-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(244, 210, 106, 0.2);
+    }
+
+    .section-title {
+      color: var(--secondary);
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      font-size: 1.4rem;
+    }
+
+    /* ======= Contact Methods ======= */
+    .contact-methods {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      background: rgba(51, 72, 141, 0.9);
+      border-radius: 8px;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .contact-method:hover {
+      background: rgba(51, 72, 141, 1);
+      border-color: var(--secondary);
+      transform: translateX(5px);
+    }
+
+    .contact-icon {
+      width: 45px;
+      height: 45px;
+      background: var(--secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-info {
+      flex: 1;
+    }
+
+    .contact-info h3 {
+      color: var(--secondary);
+      margin-bottom: 3px;
+      font-size: 1.1rem;
+    }
+
+    .contact-info p {
+      color: var(--wistful);
+      margin-bottom: 5px;
+      font-size: 0.85rem;
+    }
+
+    .contact-link {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-block;
+      font-size: 0.9rem;
+    }
+
+    .contact-link:hover {
+      color: var(--secondary);
+      transform: translateX(3px);
+    }
+
+    /* ======= Contact Form ======= */
     .contact-form {
-      grid-template-columns:1fr;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
     }
-    .form-group.full {
-      grid-column:span 1;
-    }
-  }
 
-  @media(max-width:600px){
-    .hero h2{font-size:1.8rem;}
-    .btn-listen{font-size:0.9rem;}
-    .container {padding:0 1rem;}
-  }
-</style>
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      color: var(--secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--secondary);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .submit-btn {
+      background: var(--secondary);
+      color: var(--dark);
+      border: none;
+      padding: 12px 25px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 5px;
+    }
+
+    .submit-btn:hover {
+      background: var(--fire-bush);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(244, 210, 106, 0.3);
+    }
+
+    /* ======= Location Section ======= */
+    .location-section {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 30px;
+      border: 1px solid var(--secondary);
+    }
+
+    .location-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .location-info {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .location-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(51, 72, 141, 0.9);
+      border-radius: 8px;
+    }
+
+    .location-card i {
+      color: var(--secondary);
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .location-text h4 {
+      color: var(--secondary);
+      margin-bottom: 3px;
+      font-size: 1.1rem;
+    }
+
+    .location-text p {
+      color: var(--wistful);
+      font-size: 0.9rem;
+    }
+
+    .map-container {
+      background: rgba(51, 72, 141, 0.9);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--secondary);
+      height: 250px;
+    }
+
+    /* ======= Footer ======= */
+    footer {
+      background: linear-gradient(135deg, var(--primary), var(--chambray));
+      text-align: center;
+      padding: 15px;
+      font-size: 0.85rem;
+      margin-top: 30px;
+      border-top: 2px solid var(--secondary);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 8px;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    /* ======= Media Queries ======= */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .header img {
+        margin-right: 0;
+        margin-bottom: 10px;
+      }
+      
+      .title {
+        margin-right: 0;
+      }
+      
+      .nav-container {
+        flex-direction: column;
+        gap: 10px;
+        padding: 8px;
+      }
+      
+      .menu-button {
+        min-width: 180px;
+        width: 100%;
+        max-width: 280px;
+      }
+      
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .location-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .map-container {
+        height: 200px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="header">
+    <img src="./img/z.jpeg" alt="Zion Impact FM Logo">
+    <div class="title">
+      <h1>ZION IMPACT FM 100.1</h1>
+      <h3><sub>SEEKING GOD TO IMPACT NATIONS</sub></h3>
+    </div>
+  </header>
 
-<header>
-  <div class="header-container">
-    <div class="logo">
-      <h1>ZION IMPACTING</h1>
-      <span>FM RADIO 100.1</span>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="menu-button">
+        <i class="fas fa-home"></i>
+        Back to Home
+      </a>
+      
+      <a href="about.html" class="menu-button">
+        <i class="fas fa-info-circle"></i>
+        About Us
+      </a>
+      
+      <a href="programs.html" class="menu-button">
+        <i class="fas fa-broadcast-tower"></i>
+        Our Programs
+      </a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <!-- Page Header -->
+    <section class="page-header">
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you! Reach out to us through any of the following channels for prayer requests, inquiries, or support.</p>
+    </section>
+
+    <!-- Contact Methods & Form -->
+    <div class="contact-grid">
+      <!-- Contact Methods -->
+      <section class="contact-section">
+        <h2 class="section-title"><i class="fas fa-phone-alt"></i> Get In Touch</h2>
+        <div class="contact-methods">
+          <!-- Phone -->
+          <div class="contact-method">
+            <div class="contact-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-info">
+              <h3>Phone Calls</h3>
+              <p>Call us for immediate assistance</p>
+              <a href="tel:+255123456789" class="contact-link">
+                <i class="fas fa-phone"></i> +255 123 456 789
+              </a>
+            </div>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="contact-method">
+            <div class="contact-icon">
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <div class="contact-info">
+              <h3>WhatsApp</h3>
+              <p>Chat with us directly</p>
+              <a href="https://wa.me/255123456789" target="_blank" class="contact-link">
+                <i class="fab fa-whatsapp"></i> +255 123 456 789
+              </a>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="contact-method">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-info">
+              <h3>Email</h3>
+              <p>Send us detailed messages</p>
+              <a href="mailto:zionimpactfm@gmail.com" class="contact-link">
+                <i class="fas fa-envelope"></i> zionimpactfm@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Instagram -->
+          <div class="contact-method">
+            <div class="contact-icon">
+              <i class="fab fa-instagram"></i>
+            </div>
+            <div class="contact-info">
+              <h3>Instagram</h3>
+              <p>Follow and message us</p>
+              <a href="https://instagram.com/zionimpactfm" target="_blank" class="contact-link">
+                <i class="fab fa-instagram"></i> @zionimpactfm
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Form -->
+      <section class="contact-section">
+        <h2 class="section-title"><i class="fas fa-paper-plane"></i> Send Message</h2>
+        <form class="contact-form">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number">
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject" required>
+              <option value="">Select a subject</option>
+              <option value="prayer">Prayer Request</option>
+              <option value="testimony">Share Testimony</option>
+              <option value="booking">Program Booking</option>
+              <option value="donation">Donation Inquiry</option>
+              <option value="partnership">Partnership</option>
+              <option value="general">General Inquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Type your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i>
+            Send Message
+          </button>
+        </form>
+      </section>
     </div>
 
-    <div class="menu-toggle" id="menu-toggle">
-      <span></span><span></span>
-    </div>
+    <!-- Location Section -->
+    <section class="location-section">
+      <h2 class="section-title"><i class="fas fa-map-marker-alt"></i> Visit Us</h2>
+      <div class="location-content">
+        <div class="location-info">
+          <div class="location-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <div class="location-text">
+              <h4>Zion City Church Arusha</h4>
+              <p>Njiro Road, Arusha<br>Tanzania</p>
+            </div>
+          </div>
 
-    <nav>
-      <ul id="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="prog.html">Programs</a></li>
-        <li><a href="media.html">Media</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+          <div class="location-card">
+            <i class="fas fa-clock"></i>
+            <div class="location-text">
+              <h4>Office Hours</h4>
+              <p>Monday - Friday: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 4:00 PM<br>Sunday: Closed</p>
+            </div>
+          </div>
+
+          <div class="location-card">
+            <i class="fas fa-broadcast-tower"></i>
+            <div class="location-text">
+              <h4>Broadcast Hours</h4>
+              <p>24/7 Live Broadcasting<br>Emergency Prayer Line: Always Open</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.231674029151!2d36.673239774993!3d-3.367882796613234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1836f3d6a8e3a6a7%3A0x5b6d6e9b7c5b5e5e!2sArusha%2C%20Tanzania!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s"
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
   </div>
-</header>
 
-<section class="hero">
- <h2>Contact Us</h2>
-  <button class="btn-listen">🔊 Listen Live</button>
-</section>
-
-<div class="container">
-  <div class="card">
-    <h3>GET IN TOUCH</h3>
-    <form class="contact-form">
-      <div class="form-group">
-        <label for="name">Name</label>
-        <input type="text" id="name" placeholder="Your name">
-      </div>
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" id="email" placeholder="Your email">
-      </div>
-      <div class="form-group full">
-        <label for="subject">Subject</label>
-        <input type="text" id="subject" placeholder="Subject">
-      </div>
-      <div class="form-group full">
-        <label for="message">Message</label>
-        <textarea id="message" placeholder="Your message"></textarea>
-      </div>
-      <div class="form-group full">
-        <button type="submit">Send Message</button>
-      </div>
-    </form>
-  </div>
-  
-  <div class="card">
-    <h3>CONTACT INFORMATION</h3>
-    <div class="contact-info">
-      <div class="info-item">
-        <div class="info-icon">📞</div>
-        <div class="info-text">+255 123 456 789</div>
-      </div>
-      <div class="info-item">
-        <div class="info-icon">✉️</div>
-        <div class="info-text">info@zionimpacting.fm</div>
-      </div>
-      <div class="info-item">
-        <div class="info-icon">📍</div>
-        <div class="info-text">Arusha, Tanzania</div>
-      </div>
-      <div class="info-item">
-        <div class="info-icon">📻</div>
-        <div class="info-text">FM 100.1</div>
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 Zion Impact FM 100.1 — All Rights Reserved</p>
+      <p>"Seeking God to Impact Nations" - Zion City Church</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
       </div>
     </div>
-  </div>
-</div>
+  </footer>
 
-<footer>
- <div class="footer-links">
-    <a href="index.html">Home</a> |
-    <a href="prog.html">Programs</a> |
-    <a href="#">About</a> |
-    <a href="donate.html">Donate</a>
- </div>
-  <p style="margin-top:1rem;">© 2025 Zion Impacting FM Radio — Inspiring Lives Globally.</p>
-</footer>
-
-<script>
- // Mobile menu toggle
-  const menuToggle = document.getElementById('menu-toggle');
-  const navLinks = document.getElementById('nav-links');
-  menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-  });
-  
-  // Listen Live button functionality
-  document.querySelector('.btn-listen').addEventListener('click', () => {
-    alert('Tuning in to Zion Impacting FM 100.1!');
-  });
-  
-  // Form submission
-  document.querySelector('.contact-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    alert('Thank you for your message! We will get back to you soon.');
-    document.querySelector('.contact-form').reset();
-  });
-</script>
-
+  <script>
+    // Form submission handling
+    document.querySelector('.contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for your message! We will get back to you soon.');
+      this.reset();
+    });
+  </script>
 </body>
 </html>

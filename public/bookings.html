@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookings - Zion Impact FM 100.1</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* ======= Updated Color Variables ======= */
+    :root {
+      --governor-bay: #293ba5;
+      --cream-can: #f4d26a;
+      --chilean-fire: #f58505;
+      --chambray: #33488d;
+      --fire-bush: #e39d37;
+      --putty: #e9cf96;
+      --wild-blue-yonder: #6d7ab3;
+      --wistful: #a8b1d6;
+      --cerulean-blue: #2e43d0;
+      
+      /* Reassigning for consistency */
+      --primary: #293ba5;        /* governor-bay - main blue */
+      --secondary: #f4d26a;      /* cream-can - gold/yellow */
+      --accent: #f58505;         /* chilean-fire - orange accent */
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --text-light: #ffffff;
+      --text-dark: #333333;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    /* ======= Base Styles ======= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.9)),
+                  url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat fixed;
+      color: var(--text-light);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ======= Header ======= */
+    .header {
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--chambray));
+      padding: 15px 20px;
+      border-bottom: 3px solid var(--secondary);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M50,10 C70,10 85,25 85,45 C85,65 70,80 50,80 C30,80 15,65 15,45 C15,25 30,10 50,10 Z" fill="white"/></svg>');
+      background-size: 50px;
+    }
+
+    .header img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-right: 15px;
+      box-shadow: 0 0 15px rgba(244, 210, 106, 0.5);
+      border: 2px solid var(--secondary);
+      z-index: 1;
+    }
+
+    .title {
+      text-align: center;
+      z-index: 1;
+      flex: 1;
+      margin-right: 95px;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      margin: 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      letter-spacing: 1px;
+      color: var(--light);
+    }
+
+    .header h3 {
+      font-weight: 400;
+      color: var(--secondary);
+      font-style: italic;
+      margin-top: 3px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      font-size: 0.9rem;
+    }
+
+    /* ======= Navigation ======= */
+    .navbar {
+      background: rgba(41, 59, 165, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid var(--secondary);
+      padding: 8px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .menu-button {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--secondary);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 150px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .menu-button:hover {
+      background: var(--secondary);
+      color: var(--dark);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(244, 210, 106, 0.3);
+    }
+
+    .menu-button i {
+      font-size: 1.1rem;
+    }
+
+    /* ======= Main Content ======= */
+    .main-content {
+      flex: 1;
+      padding: 30px 15px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ======= Page Header ======= */
+    .page-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .page-header h1 {
+      color: var(--secondary);
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .page-header p {
+      font-size: 1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--wistful);
+    }
+
+    /* ======= Booking Options ======= */
+    .booking-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .booking-card {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 2px solid var(--secondary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(244, 210, 106, 0.2);
+    }
+
+    .booking-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--secondary);
+    }
+
+    .booking-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark);
+      font-size: 2rem;
+      margin: 0 auto 20px;
+      transition: var(--transition);
+    }
+
+    .booking-card:hover .booking-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .booking-card h2 {
+      color: var(--secondary);
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+    }
+
+    .booking-card p {
+      color: var(--wistful);
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .price-tag {
+      background: var(--accent);
+      color: var(--dark);
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .features-list {
+      text-align: left;
+      margin-bottom: 25px;
+    }
+
+    .features-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .features-list i {
+      color: var(--secondary);
+      font-size: 0.8rem;
+    }
+
+    .book-btn {
+      background: var(--secondary);
+      color: var(--dark);
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .book-btn:hover {
+      background: var(--fire-bush);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(244, 210, 106, 0.3);
+    }
+
+    /* ======= Booking Form ======= */
+    .booking-form-section {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 15px;
+      padding: 40px;
+      margin-bottom: 40px;
+      border: 2px solid var(--secondary);
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .form-header h2 {
+      color: var(--secondary);
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .form-header p {
+      color: var(--wistful);
+      font-size: 1rem;
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      color: var(--secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .form-group.required label::after {
+      content: " *";
+      color: var(--accent);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--secondary);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .file-upload {
+      border: 2px dashed var(--secondary);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .file-upload:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .file-upload i {
+      font-size: 2rem;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    .file-upload input {
+      display: none;
+    }
+
+    .submit-btn {
+      grid-column: 1 / -1;
+      background: var(--secondary);
+      color: var(--dark);
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      background: var(--fire-bush);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(244, 210, 106, 0.3);
+    }
+
+    /* ======= Process Section ======= */
+    .process-section {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 15px;
+      padding: 40px;
+      margin-bottom: 40px;
+      border: 1px solid var(--secondary);
+    }
+
+    .section-title {
+      color: var(--secondary);
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      justify-content: center;
+    }
+
+    .section-title i {
+      font-size: 1.6rem;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: var(--secondary);
+      color: var(--dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin: 0 auto 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .process-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 25px;
+      left: 60%;
+      width: 80%;
+      height: 2px;
+      background: var(--secondary);
+      opacity: 0.3;
+    }
+
+    .step-content h3 {
+      color: var(--secondary);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .step-content p {
+      color: var(--wistful);
+      font-size: 0.9rem;
+    }
+
+    /* ======= FAQ Section ======= */
+    .faq-section {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 15px;
+      padding: 40px;
+      margin-bottom: 40px;
+      border: 1px solid var(--secondary);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .faq-item {
+      background: rgba(51, 72, 141, 0.9);
+      border-radius: 10px;
+      padding: 20px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .faq-item:hover {
+      transform: translateX(5px);
+      border-left: 3px solid var(--secondary);
+    }
+
+    .faq-question {
+      color: var(--secondary);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-answer {
+      color: var(--wistful);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* ======= Footer ======= */
+    footer {
+      background: linear-gradient(135deg, var(--primary), var(--chambray));
+      text-align: center;
+      padding: 15px;
+      font-size: 0.85rem;
+      margin-top: 30px;
+      border-top: 2px solid var(--secondary);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 8px;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    /* ======= Media Queries ======= */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .header img {
+        margin-right: 0;
+        margin-bottom: 10px;
+      }
+      
+      .title {
+        margin-right: 0;
+      }
+      
+      .nav-container {
+        flex-direction: column;
+        gap: 10px;
+        padding: 8px;
+      }
+      
+      .menu-button {
+        min-width: 180px;
+        width: 100%;
+        max-width: 280px;
+      }
+      
+      .booking-options {
+        grid-template-columns: 1fr;
+      }
+      
+      .booking-form {
+        grid-template-columns: 1fr;
+      }
+      
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+      
+      .process-step:not(:last-child)::after {
+        display: none;
+      }
+      
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <img src="./img/z.jpeg" alt="Zion Impact FM Logo">
+    <div class="title">
+      <h1>ZION IMPACT FM 100.1</h1>
+      <h3><sub>SEEKING GOD TO IMPACT NATIONS</sub></h3>
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="menu-button">
+        <i class="fas fa-home"></i>
+        Back to Home
+      </a>
+      
+      <a href="about.html" class="menu-button">
+        <i class="fas fa-info-circle"></i>
+        About Us
+      </a>
+      
+      <a href="programs.html" class="menu-button">
+        <i class="fas fa-broadcast-tower"></i>
+        Our Programs
+      </a>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <!-- Page Header -->
+    <section class="page-header">
+      <h1>Book With Us</h1>
+      <p>Reach thousands of listeners across Tanzania through our various booking options. Share your message, promote your business, or spread important announcements.</p>
+    </section>
+
+    <!-- Booking Options -->
+    <div class="booking-options">
+      <!-- Business Advertising -->
+      <div class="booking-card">
+        <div class="booking-icon">
+          <i class="fas fa-ad"></i>
+        </div>
+        <h2>Business Advertising</h2>
+        <p>Promote your products and services to our growing audience of dedicated listeners</p>
+        <div class="price-tag">From TZS 50,000</div>
+        <ul class="features-list">
+          <li><i class="fas fa-check"></i> 30-second radio spots</li>
+          <li><i class="fas fa-check"></i> Prime time placement</li>
+          <li><i class="fas fa-check"></i> Multiple day packages</li>
+          <li><i class="fas fa-check"></i> Professional script writing</li>
+        </ul>
+        <button class="book-btn" data-type="advertising">
+          <i class="fas fa-shopping-cart"></i>
+          Book Advertising
+        </button>
+      </div>
+
+      <!-- Preaching Sessions -->
+      <div class="booking-card">
+        <div class="booking-icon">
+          <i class="fas fa-microphone"></i>
+        </div>
+        <h2>Preaching Sessions</h2>
+        <p>Share God's word with our listeners through dedicated preaching time slots</p>
+        <div class="price-tag">From TZS 100,000</div>
+        <ul class="features-list">
+          <li><i class="fas fa-check"></i> 30-60 minute sessions</li>
+          <li><i class="fas fa-check"></i> Live or pre-recorded</li>
+          <li><i class="fas fa-check"></i> Technical support</li>
+          <li><i class="fas fa-check"></i> Promotion on social media</li>
+        </ul>
+        <button class="book-btn" data-type="preaching">
+          <i class="fas fa-bible"></i>
+          Book Preaching
+        </button>
+      </div>
+
+      <!-- Special Announcements -->
+      <div class="booking-card">
+        <div class="booking-icon">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+        <h2>Special Announcements</h2>
+        <p>Share important personal announcements with the community</p>
+        <div class="price-tag">From TZS 25,000</div>
+        <ul class="features-list">
+          <li><i class="fas fa-check"></i> Birthdays & weddings</li>
+          <li><i class="fas fa-check"></i> Memorial announcements</li>
+          <li><i class="fas fa-check"></i> Community events</li>
+          <li><i class="fas fa-check"></i> Multiple airings per day</li>
+        </ul>
+        <button class="book-btn" data-type="announcements">
+          <i class="fas fa-calendar"></i>
+          Book Announcement
+        </button>
+      </div>
+    </div>
+
+    <!-- Booking Form -->
+    <section class="booking-form-section">
+      <div class="form-header">
+        <h2>Booking Request Form</h2>
+        <p>Fill out the form below and our team will contact you within 24 hours to confirm your booking</p>
+      </div>
+      
+      <form class="booking-form">
+        <div class="form-group required">
+          <label for="booking-type">Booking Type</label>
+          <select id="booking-type" required>
+            <option value="">Select booking type</option>
+            <option value="advertising">Business Advertising</option>
+            <option value="preaching">Preaching Session</option>
+            <option value="announcement">Special Announcement</option>
+            <option value="music">Music Promotion</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group required">
+          <label for="full-name">Full Name</label>
+          <input type="text" id="full-name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group required">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="Enter your phone number" required>
+        </div>
+
+        <div class="form-group required">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email address" required>
+        </div>
+
+        <div class="form-group">
+          <label for="organization">Organization/Church</label>
+          <input type="text" id="organization" placeholder="Enter organization name">
+        </div>
+
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input type="text" id="location" placeholder="City/Town">
+        </div>
+
+        <div class="form-group required">
+          <label for="preferred-date">Preferred Date</label>
+          <input type="date" id="preferred-date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="preferred-time">Preferred Time</label>
+          <select id="preferred-time">
+            <option value="">Select preferred time</option>
+            <option value="morning">Morning (6AM - 12PM)</option>
+            <option value="afternoon">Afternoon (12PM - 6PM)</option>
+            <option value="evening">Evening (6PM - 10PM)</option>
+            <option value="any">Any Time</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width required">
+          <label for="message">Booking Details</label>
+          <textarea id="message" placeholder="Please provide details about your booking request. For advertising, include product details. For preaching, include sermon topic. For announcements, include announcement text." required></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Upload Files (Optional)</label>
+          <div class="file-upload">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Click to upload script, audio file, or other documents</p>
+            <input type="file" id="file-upload">
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-paper-plane"></i>
+          Submit Booking Request
+        </button>
+      </form>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+      <h2 class="section-title"><i class="fas fa-cogs"></i> How It Works</h2>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Submit Request</h3>
+            <p>Fill out the booking form with your details and requirements</p>
+          </div>
+        </div>
+        
+        <div class="process-step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Confirmation Call</h3>
+            <p>Our team contacts you within 24 hours to confirm details</p>
+          </div>
+        </div>
+        
+        <div class="process-step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Make Payment</h3>
+            <p>Secure payment through mobile money or bank transfer</p>
+          </div>
+        </div>
+        
+        <div class="process-step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>On Air</h3>
+            <p>Your message goes live according to the scheduled time</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <h2 class="section-title"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-question"></i>
+            How far in advance should I book?
+          </div>
+          <div class="faq-answer">
+            We recommend booking at least 3-5 days in advance for special announcements and 1-2 weeks for advertising or preaching sessions to ensure availability.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-question"></i>
+            Can I cancel or reschedule my booking?
+          </div>
+          <div class="faq-answer">
+            Yes, you can cancel or reschedule up to 48 hours before your scheduled time. Cancellations within 48 hours may incur a 50% fee.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-question"></i>
+            What payment methods do you accept?
+          </div>
+          <div class="faq-answer">
+            We accept M-Pesa, Airtel Money, Tigo Pesa, and bank transfers. Payment details will be provided after booking confirmation.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-question"></i>
+            Can I provide my own audio recording?
+          </div>
+          <div class="faq-answer">
+            Yes, we accept pre-recorded audio files in MP3 or WAV format. We can also help you record professionally in our studio.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-question"></i>
+            How many listeners do you reach?
+          </div>
+          <div class="faq-answer">
+            Zion Impact FM reaches over 50,000 regular listeners across Tanzania, with additional reach through our online streaming platform.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 Zion Impact FM 100.1 — All Rights Reserved</p>
+      <p>"Seeking God to Impact Nations" - Zion City Church</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Booking type selection
+    document.querySelectorAll('.book-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        const bookingType = this.getAttribute('data-type');
+        document.getElementById('booking-type').value = bookingType;
+        document.querySelector('.booking-form-section').scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // File upload interaction
+    const fileUpload = document.querySelector('.file-upload');
+    const fileInput = document.getElementById('file-upload');
+
+    fileUpload.addEventListener('click', function() {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', function() {
+      if (this.files.length > 0) {
+        fileUpload.innerHTML = `
+          <i class="fas fa-check-circle" style="color: var(--secondary)"></i>
+          <p>File selected: ${this.files[0].name}</p>
+          <small>Click to change file</small>
+        `;
+      }
+    });
+
+    // Form submission
+    document.querySelector('.booking-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const bookingType = document.getElementById('booking-type').value;
+      const name = document.getElementById('full-name').value;
+      
+      alert(`Thank you ${name}! Your ${bookingType} booking request has been submitted. Our team will contact you within 24 hours.`);
+      this.reset();
+      
+      // Reset file upload
+      fileUpload.innerHTML = `
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p>Click to upload script, audio file, or other documents</p>
+        <input type="file" id="file-upload">
+      `;
+    });
+
+    // FAQ interaction
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', function() {
+        this.classList.toggle('active');
+      });
+    });
+
+    // Add some visual feedback
+    document.querySelectorAll('.booking-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-10px) scale(1.02)';
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(-10px)';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,383 +1,877 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Donate - Zion Impacting FM Radio</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --primary: #6D28D9;       /* Royal Purple */
-    --secondary: #3B82F6;     /* Sky Blue */
-    --accent: #FBBF24;        /* Gold */
-    --text: #1F2937;
-    --card-bg: rgba(255, 255, 255, 0.2);
-  }
-
-  * {margin:0;padding:0;box-sizing:border-box;}
-  body {
-    font-family:'Poppins',sans-serif;
-    background:linear-gradient(135deg,#EEF2FF,#C7D2FE,#E0E7FF);
-    color:var(--text);
-    overflow-x:hidden;
-  }
-
-  /* HEADER */
-  header {
-    background:rgb(216, 216, 211);
-    backdrop-filter:blur(10px);
-    box-shadow:0 2px 10px rgba(0,0,0,0.1);
-    position:sticky;
-    top:0;
-    z-index:100;
-  }
-  .header-container {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:1rem 5%;
-  }
- .logo h1 {
-    font-size:1.6rem;
-    color:var(--primary);
-  }
-  .logo span {
-    display:block;
-    font-size:0.8rem;
-    color:var(--secondary);
-    font-weight:600;
-  }
-
-  nav ul {
-    list-style:none;
-    display:flex;
-    gap:1.5rem;
- }
-  nav a {
-    text-decoration:none;
-    color:var(--text);
-    font-weight:600;
-    position:relative;
-  }
-  nav a::after {
-    content:"";
-    position:absolute;
-    bottom:-3px;
-    left:0;
-    width:0%;
-    height:2px;
-    background:var(--secondary);
-    transition:width 0.3s;
-  }
- nav a:hover::after {width:100%;}
-
- /* HAMBURGER MENU */
-  .menu-toggle {
-    display:none;
-    flex-direction:column;
-    cursor:pointer;
- }
-  .menu-toggle span {
-    height:3px;
-    width:25px;
-    background:var(--primary);
-    margin:4px 0;
-    border-radius:2px;
-    transition:all 0.3s;
-  }
-
-  /* HERO SECTION */
-  .hero {
-    background:linear-gradient(rgba(109,40,217,0.7),rgba(59,130,246,0.6)),
-      url('https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-    color:white;
-    text-align:center;
-    padding:5rem 1.5rem;
- }
-  .hero h2 {
-    font-size:2.5rem;
-    max-width:700px;
-    margin:auto;
-  }
-  .btn-listen {
-    margin-top:1.5rem;
-    padding:0.9rem 2rem;
-    background:linear-gradient(90deg,var(--secondary),var(--accent));
-    border:none;
-    border-radius:50px;
-    color:white;
-    font-weight:700;
-    font-size:1rem;
-    box-shadow:0 0 15px rgba(251,191,36,0.6);
-    cursor:pointer;
-    transition:transform 0.3s;
-  }
- .btn-listen:hover {transform:scale(1.05);}
-
-  /* SECTIONS */
-  .container {
-    max-width:1200px;
-    margin:2rem auto;
-    padding:0 1.5rem;
-    display:grid;
-    gap:2rem;
-  }
- .card {
-    background:var(--card-bg);
-    backdrop-filter:blur(10px);
-    padding:1.5rem;
-    border-radius:15px;
-    box-shadow:0 5px 20px rgba(0,0,0.1);
-  }
-  .card h3 {
-    background:linear-gradient(90deg,var(--primary),var(--secondary));
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-    margin-bottom:1rem;
-  }
-
-  /* DONATION OPTIONS */
-  .donation-options {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:1.5rem;
- }
-  .donation-card {
-    background:white;
-    border-radius:15px;
-    padding:1.5rem;
-    text-align:center;
-    box-shadow:0 5px 15px rgba(0,0,0,0.1);
-    transition:transform 0.3s;
-  }
- .donation-card:hover {
-    transform: translateY(-5px);
-  }
- .donation-icon {
-    font-size:2.5rem;
-    color:var(--primary);
-    margin-bottom:1rem;
-  }
- .donation-title {
-    font-size:1.2rem;
-    color:var(--primary);
-    margin-bottom:0.5rem;
- }
-  .donation-amounts {
-    display:flex;
-    justify-content:center;
-    gap:0.5rem;
-    margin:1rem 0;
-    flex-wrap:wrap;
-  }
-  .amount-btn {
-    padding:0.5rem 0.8rem;
-    background:var(--card-bg);
-    border:1px solid var(--primary);
-    border-radius:8px;
-    cursor:pointer;
-    transition:all 0.3s;
-  }
- .amount-btn:hover, .amount-btn.selected {
-    background:var(--primary);
-    color:white;
- }
-  .custom-amount {
-    width:100%;
-    padding:0.8rem;
-    margin:0.5rem 0;
-    border:1px solid #D1D5DB;
-    border-radius:8px;
-    text-align:center;
-  }
-  .donate-btn {
-    background:linear-gradient(90deg,var(--primary),var(--secondary));
-    color:white;
-    border:none;
-    padding:0.8rem 1.5rem;
-    border-radius:50px;
-    font-weight:600;
-    cursor:pointer;
-    width:100%;
-    margin-top:1rem;
-    transition:transform 0.3s;
-  }
- .donate-btn:hover {
-    transform:scale(1.05);
-  }
-
-  /* FOOTER */
-  footer {
-    background:linear-gradient(90deg,var(--primary),var(--secondary));
-    color:white;
-    text-align:center;
-    padding:1.5rem;
-    margin-top:3rem;
-  }
-
-  .footer-links a {
-    color:white;
-    margin:0 0.5rem;
-    text-decoration:none;
-    font-weight:600;
-  }
-
-  /* RESPONSIVE DESIGN */
-  @media(max-width:900px){
-    nav ul {
-      flex-direction:column;
-      position:absolute;
-      top:70px;
-      left:0;
-      width:100%;
-      background:rgba(255,255,0.95);
-      text-align:center;
-      display:none;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate - Zion Impact FM 100.1</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* ======= Updated Color Variables ======= */
+    :root {
+      --governor-bay: #293ba5;
+      --cream-can: #f4d26a;
+      --chilean-fire: #f58505;
+      --chambray: #33488d;
+      --fire-bush: #e39d37;
+      --putty: #e9cf96;
+      --wild-blue-yonder: #6d7ab3;
+      --wistful: #a8b1d6;
+      --cerulean-blue: #2e43d0;
+      
+      /* Reassigning for consistency */
+      --primary: #293ba5;        /* governor-bay - main blue */
+      --secondary: #f4d26a;      /* cream-can - gold/yellow */
+      --accent: #f58505;         /* chilean-fire - orange accent */
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --text-light: #ffffff;
+      --text-dark: #333333;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
     }
-    nav ul.active {display:flex;}
-    .menu-toggle {display:flex;}
-  }
 
-  @media(max-width:600px){
-    .hero h2{font-size:1.8rem;}
-    .btn-listen{font-size:0.9rem;}
-    .container {padding:0 1rem;}
-  }
-</style>
+    /* ======= Base Styles ======= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.9)),
+                  url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat fixed;
+      color: var(--text-light);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ======= Header ======= */
+    .header {
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--chambray));
+      padding: 15px 20px;
+      border-bottom: 3px solid var(--secondary);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M50,10 C70,10 85,25 85,45 C85,65 70,80 50,80 C30,80 15,65 15,45 C15,25 30,10 50,10 Z" fill="white"/></svg>');
+      background-size: 50px;
+    }
+
+    .header img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-right: 15px;
+      box-shadow: 0 0 15px rgba(244, 210, 106, 0.5);
+      border: 2px solid var(--secondary);
+      z-index: 1;
+    }
+
+    .title {
+      text-align: center;
+      z-index: 1;
+      flex: 1;
+      margin-right: 95px;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      margin: 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      letter-spacing: 1px;
+      color: var(--light);
+    }
+
+    .header h3 {
+      font-weight: 400;
+      color: var(--secondary);
+      font-style: italic;
+      margin-top: 3px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      font-size: 0.9rem;
+    }
+
+    /* ======= Navigation ======= */
+    .navbar {
+      background: rgba(41, 59, 165, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid var(--secondary);
+      padding: 8px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .menu-button {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--secondary);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 150px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .menu-button:hover {
+      background: var(--secondary);
+      color: var(--dark);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(244, 210, 106, 0.3);
+    }
+
+    .menu-button i {
+      font-size: 1.1rem;
+    }
+
+    /* ======= Main Content ======= */
+    .main-content {
+      flex: 1;
+      padding: 30px 15px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ======= Page Header ======= */
+    .page-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .page-header h1 {
+      color: var(--secondary);
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .page-header p {
+      font-size: 1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--wistful);
+    }
+
+    /* ======= Impact Section ======= */
+    .impact-section {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 30px;
+      border: 2px solid var(--secondary);
+    }
+
+    .section-title {
+      color: var(--secondary);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title i {
+      font-size: 1.6rem;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .impact-card {
+      background: rgba(51, 72, 141, 0.9);
+      border-radius: 10px;
+      padding: 25px;
+      text-align: center;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .impact-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--secondary);
+      box-shadow: 0 8px 15px rgba(244, 210, 106, 0.2);
+    }
+
+    .impact-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dark);
+      font-size: 1.5rem;
+      margin: 0 auto 15px;
+    }
+
+    .impact-card h3 {
+      color: var(--secondary);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .impact-card p {
+      color: var(--wistful);
+      font-size: 0.9rem;
+    }
+
+    /* ======= Donation Options ======= */
+    .donation-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .donation-section {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--secondary);
+      transition: var(--transition);
+    }
+
+    .donation-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(244, 210, 106, 0.2);
+    }
+
+    /* ======= Quick Donate ======= */
+    .quick-donate {
+      text-align: center;
+    }
+
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .amount-btn {
+      background: rgba(51, 72, 141, 0.9);
+      border: 2px solid var(--secondary);
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .amount-btn:hover,
+    .amount-btn.active {
+      background: var(--secondary);
+      color: var(--dark);
+    }
+
+    .custom-amount {
+      display: flex;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .custom-amount input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 1rem;
+    }
+
+    .currency {
+      color: var(--secondary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      padding: 0 15px;
+    }
+
+    .donate-btn {
+      background: var(--secondary);
+      color: var(--dark);
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .donate-btn:hover {
+      background: var(--fire-bush);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(244, 210, 106, 0.3);
+    }
+
+    /* ======= Payment Methods ======= */
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .payment-method {
+      background: rgba(51, 72, 141, 0.9);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .payment-method:hover {
+      border-color: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    .payment-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .payment-method.m-pesa .payment-icon { color: #00A859; }
+    .payment-method.airtel .payment-icon { color: #FF0000; }
+    .payment-method.tigo .payment-icon { color: #FF6600; }
+    .payment-method.bank .payment-icon { color: var(--secondary); }
+    .payment-method.paypal .payment-icon { color: #0070BA; }
+
+    .payment-method h4 {
+      color: var(--secondary);
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .payment-details {
+      font-size: 0.85rem;
+      color: var(--wistful);
+      margin-bottom: 10px;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      padding: 6px 12px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.8rem;
+    }
+
+    .copy-btn:hover {
+      background: var(--secondary);
+      color: var(--dark);
+    }
+
+    /* ======= Partnership Section ======= */
+    .partnership-section {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 30px;
+      border: 2px solid var(--secondary);
+      text-align: center;
+    }
+
+    .partnership-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .partnership-benefits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(51, 72, 141, 0.9);
+      border-radius: 8px;
+    }
+
+    .benefit-item i {
+      color: var(--secondary);
+      font-size: 1.2rem;
+    }
+
+    /* ======= Testimony Section ======= */
+    .testimony-section {
+      background: rgba(41, 59, 165, 0.85);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 30px;
+      border: 1px solid var(--secondary);
+    }
+
+    .testimony-content {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .testimony-text {
+      font-style: italic;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      position: relative;
+      padding: 0 40px;
+    }
+
+    .testimony-text::before,
+    .testimony-text::after {
+      content: "";
+      font-size:3rem;
+      color: var(--secondary);
+      opacity: 0.5;
+      position: absolute;
+      font-family: serif;
+    }
+
+    .testimony-text::before {
+      left: 0;
+      top: -10px;
+    }
+
+    .testimony-text::after {
+      right: 0;
+      bottom: -30px;
+    }
+
+    .testimony-author {
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    /* ======= Footer ======= */
+    footer {
+      background: linear-gradient(135deg, var(--primary), var(--chambray));
+      text-align: center;
+      padding: 15px;
+      font-size: 0.85rem;
+      margin-top: 30px;
+      border-top: 2px solid var(--secondary);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 8px;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    /* ======= Media Queries ======= */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .header img {
+        margin-right: 0;
+        margin-bottom: 10px;
+      }
+      
+      .title {
+        margin-right: 0;
+      }
+      
+      .nav-container {
+        flex-direction: column;
+        gap: 10px;
+        padding: 8px;
+      }
+      
+      .menu-button {
+        min-width: 180px;
+        width: 100%;
+        max-width: 280px;
+      }
+      
+      .donation-options {
+        grid-template-columns: 1fr;
+      }
+      
+      .amount-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .payment-methods {
+        grid-template-columns: 1fr;
+      }
+      
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<header>
- <div class="header-container">
-    <div class="logo">
-      <h1>ZION IMPACTING</h1>
-      <span>FM RADIO 100.1</span>
+  <header class="header">
+    <img src="./img/z.jpeg" alt="Zion Impact FM Logo">
+    <div class="title">
+      <h1>ZION IMPACT FM 100.1</h1>
+      <h3><sub>SEEKING GOD TO IMPACT NATIONS</sub></h3>
     </div>
+  </header>
 
-    <div class="menu-toggle" id="menu-toggle">
-      <span></span><span></span>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="menu-button">
+        <i class="fas fa-home"></i>
+        Back to Home
+      </a>
+      
+      <a href="about.html" class="menu-button">
+        <i class="fas fa-info-circle"></i>
+        About Us
+      </a>
+      
+      <a href="programs.html" class="menu-button">
+        <i class="fas fa-broadcast-tower"></i>
+        Our Programs
+      </a>
     </div>
+  </nav>
 
-    <nav>
-      <ul id="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="programs.html">Programs</a></li>
-        <li><a href="#">Media</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+  <div class="main-content">
+    <!-- Page Header -->
+    <section class="page-header">
+      <h1>Partner With Us</h1>
+      <p>Your generous support enables us to continue spreading the Gospel, transforming lives, and impacting nations through media ministry.</p>
+    </section>
 
-<section class="hero">
- <h2>Support Our Mission</h2>
-  <button class="btn-listen">🔊 Listen Live</button>
-</section>
-
-<div class="container">
-  <div class="card">
-    <h3>HOW TO DONATE</h3>
-    <p>Your generous donations help us continue broadcasting hope, faith, and inspiration to communities around the world. Every contribution makes a difference in expanding our reach and impact.</p>
-  </div>
-  
-  <div class="card">
-    <h3>MAKE A DONATION</h3>
-    <div class="donation-options">
-      <div class="donation-card">
-        <div class="donation-icon">💳</div>
-        <h4 class="donation-title">Online Donation</h4>
-        <p>Secure and instant donation via our online platform</p>
-        <div class="donation-amounts">
-          <button class="amount-btn">$10</button>
-          <button class="amount-btn">$25</button>
-          <button class="amount-btn">$50</button>
-          <button class="amount-btn">$100</button>
+    <!-- Impact Section -->
+    <section class="impact-section">
+      <h2 class="section-title"><i class="fas fa-hand-holding-heart"></i> Your Impact</h2>
+      <div class="impact-grid">
+        <div class="impact-card">
+          <div class="impact-icon">
+            <i class="fas fa-broadcast-tower"></i>
+          </div>
+          <h3>24/7 Broadcasting</h3>
+          <p>Keep the Gospel message on air 24 hours a day, 7 days a week</p>
         </div>
-        <input type="number" class="custom-amount" placeholder="Custom Amount">
-        <button class="donate-btn">Donate Now</button>
+        
+        <div class="impact-card">
+          <div class="impact-icon">
+            <i class="fas fa-pray"></i>
+          </div>
+          <h3>Prayer Ministry</h3>
+          <p>Support our 24-hour prayer line and intercession teams</p>
+        </div>
+        
+        <div class="impact-card">
+          <div class="impact-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Community Outreach</h3>
+          <p>Fund outreach programs and community transformation projects</p>
+        </div>
+        
+        <div class="impact-card">
+          <div class="impact-icon">
+            <i class="fas fa-microphone"></i>
+          </div>
+          <h3>Quality Content</h3>
+          <p>Produce life-changing programs and digital content</p>
+        </div>
       </div>
-      
-      <div class="donation-card">
-        <div class="donation-icon">📱</div>
-        <h4 class="donation-title">Mobile Money</h4>
-        <p>Donate via M-Pesa or other mobile payment systems</p>
-        <p style="margin:1rem 0;"><strong>Paybill Number:</strong><br>123456</p>
-        <p><strong>Account:</strong> ZIONRADIO</p>
-        <button class="donate-btn">Send Money</button>
+    </section>
+
+    <!-- Donation Options -->
+    <div class="donation-options">
+      <!-- Quick Donate -->
+      <section class="donation-section quick-donate">
+        <h2 class="section-title"><i class="fas fa-bolt"></i> Quick Donate</h2>
+        <p>Make a one-time donation to support our ministry</p>
+        
+        <div class="amount-grid">
+          <button class="amount-btn" data-amount="5000">TZS 5,000</button>
+          <button class="amount-btn" data-amount="10000">TZS 10,000</button>
+          <button class="amount-btn" data-amount="25000">TZS 25,000</button>
+          <button class="amount-btn" data-amount="50000">TZS 50,000</button>
+          <button class="amount-btn" data-amount="100000">TZS 100,000</button>
+          <button class="amount-btn active" data-amount="250000">TZS 250,000</button>
+        </div>
+        
+        <div class="custom-amount">
+          <span class="currency">TZS</span>
+          <input type="number" placeholder="Enter custom amount" id="custom-amount">
+        </div>
+        
+        <button class="donate-btn">
+          <i class="fas fa-heart"></i>
+          Donate Now
+        </button>
+      </section>
+
+      <!-- Payment Methods -->
+      <section class="donation-section">
+        <h2 class="section-title"><i class="fas fa-mobile-alt"></i> Payment Methods</h2>
+        <p>Choose your preferred payment method</p>
+        
+        <div class="payment-methods">
+          <!-- M-Pesa -->
+          <div class="payment-method m-pesa">
+            <div class="payment-icon">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <h4>M-Pesa</h4>
+            <div class="payment-details">
+              <strong>0755 123 456</strong><br>
+              Zion Impact FM
+            </div>
+            <button class="copy-btn" data-number="0755123456">
+              <i class="fas fa-copy"></i> Copy
+            </button>
+          </div>
+
+          <!-- Airtel Money -->
+          <div class="payment-method airtel">
+            <div class="payment-icon">
+              <i class="fas fa-wallet"></i>
+            </div>
+            <h4>Airtel Money</h4>
+            <div class="payment-details">
+              <strong>0789 123 456</strong><br>
+              Zion Impact FM
+            </div>
+            <button class="copy-btn" data-number="0789123456">
+              <i class="fas fa-copy"></i> Copy
+            </button>
+          </div>
+
+          <!-- Tigo Pesa -->
+          <div class="payment-method tigo">
+            <div class="payment-icon">
+              <i class="fas fa-mobile"></i>
+            </div>
+            <h4>Tigo Pesa</h4>
+            <div class="payment-details">
+              <strong>0712 123 456</strong><br>
+              Zion Impact FM
+            </div>
+            <button class="copy-btn" data-number="0712123456">
+              <i class="fas fa-copy"></i> Copy
+            </button>
+          </div>
+
+          <!-- Bank Transfer -->
+          <div class="payment-method bank">
+            <div class="payment-icon">
+              <i class="fas fa-university"></i>
+            </div>
+            <h4>Bank Transfer</h4>
+            <div class="payment-details">
+              CRDB Bank<br>
+              <strong>015 123 4567 890</strong><br>
+              Zion Impact FM
+            </div>
+            <button class="copy-btn" data-number="0151234567890">
+              <i class="fas fa-copy"></i> Copy
+            </button>
+          </div>
+
+          <!-- PayPal -->
+          <div class="payment-method paypal">
+            <div class="payment-icon">
+              <i class="fab fa-paypal"></i>
+            </div>
+            <h4>PayPal</h4>
+            <div class="payment-details">
+              International Donors<br>
+              zionimpactfm@gmail.com
+            </div>
+            <button class="copy-btn" data-number="zionimpactfm@gmail.com">
+              <i class="fas fa-copy"></i> Copy
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Partnership Section -->
+    <section class="partnership-section">
+      <h2 class="section-title"><i class="fas fa-handshake"></i> Become a Monthly Partner</h2>
+      <div class="partnership-content">
+        <p>Join our family of monthly partners and provide consistent support for our ongoing ministry operations and special projects.</p>
+        
+        <div class="partnership-benefits">
+          <div class="benefit-item">
+            <i class="fas fa-gift"></i>
+            <span>Monthly Updates</span>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-praying-hands"></i>
+            <span>Special Prayer</span>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-certificate"></i>
+            <span>Partner Certificate</span>
+          </div>
+          <div class="benefit-item">
+            <i class="fas fa-heart"></i>
+            <span>Impact Reports</span>
+          </div>
+        </div>
+        
+        <button class="donate-btn">
+          <i class="fas fa-calendar-check"></i>
+          Become a Monthly Partner
+        </button>
       </div>
-      
-      <div class="donation-card">
-        <div class="donation-icon">🏦</div>
-        <h4 class="donation-title">Bank Transfer</h4>
-        <p>Direct bank transfer to our account</p>
-        <p style="margin:1rem 0;"><strong>Bank:</strong> Example Bank</p>
-        <p><strong>Account Number:</strong> 123456789</p>
-        <p><strong>Account Name:</strong> Zion Impacting FM</p>
-        <button class="donate-btn">Transfer Funds</button>
+    </section>
+
+    <!-- Testimony Section -->
+    <section class="testimony-section">
+      <div class="testimony-content">
+        <h2 class="section-title"><i class="fas fa-star"></i> Why We Give</h2>
+        <p class="testimony-text">
+          "When we started supporting Zion Impact FM, we never imagined how God would multiply our seed. Not only has our business grown, but we've seen countless lives transformed through the radio ministry. It's the best investment we've ever made for eternity."
+        </p>
+        <p class="testimony-author">— Brother James & Sister Mary, Arusha</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 Zion Impact FM 100.1 — All Rights Reserved</p>
+      <p>"Seeking God to Impact Nations" - Zion City Church</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
       </div>
     </div>
-  
-  <div class="card">
-    <h3>WAYS YOUR GIFT HELPS</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;">
-      <div style="padding:1rem;">
-        <h4 style="color:var(--primary);margin-bottom:0.5rem;">Equipment Upgrade</h4>
-        <p>Help us acquire better broadcasting equipment for clearer transmission.</p>
-      </div>
-      <div style="padding:1rem;">
-        <h4 style="color:var(--primary);margin-bottom:0.5rem;">Program Expansion</h4>
-        <p>Support the creation of new programs that reach more communities.</p>
-      </div>
-      <div style="padding:1rem;">
-        <h4 style="color:var(--primary);margin-bottom:0.5rem;">Community Outreach</h4>
-        <p>Enable us to organize events and activities that impact lives directly.</p>
-      </div>
-    </div>
-  </div>
-</div>
+  </footer>
 
-<footer>
- <div class="footer-links">
-    <a href="index.html">Home</a> | 
-    <a href="programs.html">Programs</a> | 
-    <a href="#">About</a> | 
-    <a href="donate.html">Donate</a>
-  </div>
-  <p style="margin-top:1rem;">© 2025 Zion Impacting FM Radio — Inspiring Lives Globally.</p>
-</footer>
-
-<script>
- // Mobile menu toggle
- const menuToggle = document.getElementById('menu-toggle');
-  const navLinks = document.getElementById('nav-links');
-  menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-  });
-  
-  // Listen Live button functionality
-  document.querySelector('.btn-listen').addEventListener('click', () => {
-    alert('Tuning in to Zion Impacting FM 100.1!');
-  });
-  
-  // Donation amount selection
- const amountBtns = document.querySelectorAll('.amount-btn');
-  amountBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      amountBtns.forEach(b => b.classList.remove('selected'));
-      if(!btn.classList.contains('amount-btn')) return;
-      btn.classList.add('selected');
+  <script>
+    // Amount selection
+    document.querySelectorAll('.amount-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById('custom-amount').value = this.getAttribute('data-amount');
+      });
     });
-  });
-  
-  // Donate button functionality
- const donateBtns = document.querySelectorAll('.donate-btn');
-  donateBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      alert('Thank you for your generous donation to Zion Impacting FM Radio!');
-    });
-  });
-</script>
 
+    // Custom amount input
+    document.getElementById('custom-amount').addEventListener('input', function() {
+      if (this.value) {
+        document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('active'));
+      }
+    });
+
+    // Copy payment details
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        const text = this.getAttribute('data-number');
+        navigator.clipboard.writeText(text).then(() => {
+          const originalText = this.innerHTML;
+          this.innerHTML = '<i class="fas fa-check"></i> Copied!';
+          setTimeout(() => {
+            this.innerHTML = originalText;
+          }, 2000);
+        });
+      });
+    });
+
+    // Donate button functionality
+    document.querySelectorAll('.donate-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        const amount = document.getElementById('custom-amount').value || '250000';
+        alert(`Thank you for your generous donation of TZS ${amount}! Please proceed with payment using your preferred method.`);
+      });
+    });
+
+    // Add some visual feedback
+    document.querySelectorAll('.payment-method').forEach(method => {
+      method.addEventListener('click', function() {
+        this.style.transform = 'scale(1.05)';
+        setTimeout(() => {
+          this.style.transform = 'translateY(-3px)';
+        }, 150);
+      });
+    });
+  </script>
 </body>
 </html>

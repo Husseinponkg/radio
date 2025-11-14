@@ -1,400 +1,413 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zion Impacting FM Radio</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-
-<style>
-/* ---------- COLOUR PALETTE ---------- */
-:root{
-  --blue-900:#1E3A8A;   /* deep navy */
-  --blue-700:#2563EB;   /* primary blue */
-  --blue-100:#DBEAFE;   /* very light blue */
-  --white:#FFFFFF;
-  --gray-800:#1F2937;
-  --gray-200:#E5E7EB;
-  --card-bg:rgba(255,255,255,0.85);
-}
-
-/* ---------- RESET & BASE ---------- */
-*{margin:0;padding:0;box-sizing:border-box;}
-body{
-  font-family:'Poppins',sans-serif;
-  background:#F8FAFC;
-  color:var(--gray-800);
-  line-height:1.6;
-}
-
-/* ---------- HEADER ---------- */
-header{
-  background:var(--white);
-  box-shadow:0 2px 8px rgba(0,0,0,0.08);
-  position:sticky;
-  top:0;
-  z-index:100;
-}
-.header-container{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:1rem 5%;
-  max-width:1400px;
-  margin:auto;
-}
-.logo h1{
-  font-size:1.6rem;
-  color:var(--blue-900);
-}
-.logo span{
-  display:block;
-  font-size:0.85rem;
-  color:var(--blue-700);
-  font-weight:600;
-}
-nav ul{
-  list-style:none;
-  display:flex;
-  gap:1.8rem;
-}
-nav a{
-  text-decoration:none;
-  color:var(--gray-800);
-  font-weight:600;
-  position:relative;
-}
-nav a::after{
-  content:"";
-  position:absolute;
-  left:0; bottom:-4px;
-  width:0; height:2px;
-  background:var(--blue-700);
-  transition:width .3s;
-}
-nav a:hover::after{width:100%;}
-
-/* ---------- HAMBURGER ---------- */
-.menu-toggle{
-  display:none;
-  flex-direction:column;
-  cursor:pointer;
-}
-.menu-toggle span{
-  width:26px;height:3px;
-  background:var(--blue-900);
-  margin:4px 0;
-  border-radius:2px;
-  transition:transform .3s,opacity .3s;
-}
-
-/* ---------- HERO ---------- */
-.hero{
-  background:url('https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2?auto=format&fit=crop&w=1600&q=80')
-           center/cover no-repeat;
-  background-color:rgba(30,58,138,0.75);
-  background-blend-mode:multiply;
-  color:var(--white);
-  text-align:center;
-  padding:5rem 1.5rem;
-}
-.hero h2{
-  font-size:2.5rem;
-  max-width:720px;
-  margin:auto;
-}
-.btn-listen{
-  margin-top:1.5rem;
-  padding:0.9rem 2.2rem;
-  background:var(--blue-700);
-  border:none;
-  border-radius:50px;
-  color:var(--white);
-  font-weight:700;
-  font-size:1rem;
-  cursor:pointer;
-  transition:background .3s,transform .2s;
-}
-.btn-listen:hover{
-  background:var(--blue-900);
-  transform:scale(1.05);
-}
-
-/* ---------- CONTAINER & CARDS ---------- */
-.container{
-  max-width:1200px;
-  margin:2rem auto;
-  padding:0 1.5rem;
-  display:grid;
-  gap:2rem;
-}
-.card{
-  background:var(--card-bg);
-  backdrop-filter:blur(8px);
-  padding:1.5rem;
-  border-radius:12px;
-  box-shadow:0 4px 15px rgba(0,0,0,0.06);
-}
-.card h3{
-  color:var(--blue-900);
-  margin-bottom:0.8rem;
-  font-size:1.2rem;
-}
-
-/* ---------- PROGRAM GRID ---------- */
-.program-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:1rem;
-}
-.program-item{
-  height:110px;
-  border-radius:10px;
-  background:#E0F2FE;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--blue-900);
-  font-weight:600;
-  text-align:center;
-  padding:0.5rem;
-  transition:background .3s;
-}
-.program-item:hover{
-  background:var(--blue-100);
-}
-
-/* ---------- BOTTOM ROW ---------- */
-.bottom-row{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:1.5rem;
-}
-.schedule-item{
-  background:var(--white);
-  padding:0.75rem 1rem;
-  border-left:4px solid var(--blue-700);
-  border-radius:6px;
-  margin-bottom:0.5rem;
-}
-.podcast-item{
-  position:relative;
-  height:180px;
-  border-radius:12px;
-  overflow:hidden;
-  background:url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80')
-           center/cover;
-}
-.play-icon{
-  position:absolute;
-  top:50%; left:50%;
-  transform:translate(-50%,-50%);
-  width:60px; height:60px;
-  background:var(--blue-700);
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--white);
-  font-size:1.6rem;
-  cursor:pointer;
-}
-.gallery-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:0.5rem;
-}
-.gallery-item{
-  height:80px;
-  border-radius:8px;
-  background:#E5E7EB;
-  background-size:cover;
-  background-position:center;
-}
-
-/* ---------- INTERACTIVE & BLOG ---------- */
-.interactive-blog{
-  display:grid;
-  grid-template-columns:1fr 2fr;
-  gap:1.5rem;
-}
-.btn-interactive,.donate-btn{
-  background:var(--blue-700);
-  color:var(--white);
-  border:none;
-  border-radius:50px;
-  padding:0.8rem 1.5rem;
-  margin-bottom:0.8rem;
-  font-weight:600;
-  cursor:pointer;
-  width:100%;
-  transition:background .3s;
-}
-.btn-interactive:hover,.donate-btn:hover{
-  background:var(--blue-900);
-}
-.blog-post{
-  background:var(--white);
-  padding:1rem;
-  border-radius:8px;
-  border-left:4px solid var(--blue-700);
-  margin-bottom:0.8rem;
-}
-
-/* ---------- FOOTER ---------- */
-footer{
-  background:var(--blue-900);
-  color:var(--white);
-  text-align:center;
-  padding:2rem 1rem;
-  margin-top:3rem;
-}
-.footer-links a{
-  color:var(--white);
-  margin:0 0.6rem;
-  text-decoration:none;
-  font-weight:600;
-}
-.footer-links a:hover{ text-decoration:underline; }
-
-/* ---------- RESPONSIVE ---------- */
-@media(max-width:900px){
-  .interactive-blog{grid-template-columns:1fr;}
-  nav ul{
-    position:absolute;
-    top:70px; left:0; right:0;
-    background:var(--white);
-    flex-direction:column;
-    padding:1rem 0;
-    display:none;
-  }
-  nav ul.active{display:flex;}
-  .menu-toggle{display:flex;}
-}
-@media(max-width:600px){
-  .hero h2{font-size:1.9rem;}
-  .btn-listen{font-size:0.95rem;}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zion Impact FM 100.1 - Seeking God to Impact Nations</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+ 
+  <link rel="stylesheet" href="./css/a.css" />
 </head>
-
 <body>
-
-<header>
-  <div class="header-container">
-    <div class="logo">
-      <h1>ZION IMPACTING</h1>
-      <span>FM RADIO 100.1</span>
+  <header class="header">
+    <img src="./img/z.jpeg" alt="Zion Impact FM Logo">
+    <div class="title">
+      <h1>ZION IMPACT FM 100.1</h1>
+      <h3><sub>SEEKING GOD TO IMPACT NATIONS</sub></h3>
     </div>
+  </header>
 
-    <div class="menu-toggle" id="menu-toggle">
-      <span></span><span></span><span></span>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="dropdown">
+      <a href="#" class="menu-button">
+        <i class="fas fa-info-circle"></i>
+        About & Programs
+      </a>
+      <div class="dropdown-content">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+        <a href="programs.html"><i class="fas fa-broadcast-tower"></i> Programs</a>
+        <a href="sermons.html"><i class="fas fa-microphone"></i> Sermons</a>
+      </div>
     </div>
-
-    <nav>
-      <ul id="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="prog.html">Programs</a></li>
-        <li><a href="media.html">Media</a></li>
-        <li><a href="blog.html">Blog</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <h2>Lighting the World with Hope & Worship</h2>
-  <button class="btn-listen">Listen Live</button>
-</section>
-
-<div class="container">
-  <div class="card">
-    <h3>OUR MISSION</h3>
-    <p>To transform nations through the power of faith-filled broadcasting, uplifting music, and impactful messages that draw people closer to God.</p>
-  </div>
-
-  <div class="card">
-    <h3>FEATURED PROGRAMS</h3>
-    <div class="program-grid">
-      <div class="program-item">Awakening the Sleeping Giant</div>
-      <div class="program-item">Open Heaven</div>
-      <div class="program-item">Gospel Vibe</div>
-      <div class="program-item">Wagalatia</div>
-      <div class="program-item">Gombo la Chuo</div>
-      <div class="program-item">Mlo Faafu</div>
-      <div class="program-item">Save My Marriage</div>
+    
+    <div class="dropdown">
+      <a href="#" class="menu-button">
+        <i class="fas fa-star"></i>
+        Community
+      </a>
+      <div class="dropdown-content">
+        <a href="testimony.html"><i class="fas fa-star"></i> Testimonies</a>
+        <a href="bookings.html"><i class="fas fa-calendar-check"></i> Bookings</a>
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
     </div>
+    
+    <a href="donate.html" class="menu-button">
+      <i class="fas fa-donate"></i>
+      Support Us
+    </a>
   </div>
-</div>
+</nav>
 
-<div class="container bottom-row">
-  <div class="card">
-    <h3>DAILY SCHEDULE</h3>
-    <div class="schedule-item">6:00 AM – Morning Prayer</div>
-    <div class="schedule-item">9:00 AM – Bible Study</div>
-    <div class="schedule-item">12:00 PM – Lunchtime Praise</div>
-    <div class="schedule-item">6:00 PM – Evening Worship</div>
+  <div class="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-overlay">
+        <h1>Zion Impact FM 100.1</h1>
+        <p>Seeking God to Impact Nations through Evangelism, Digital Ministry, and Community Uplifting</p>
+        
+        <div class="radio-player">
+          <div class="player-controls">
+            <div class="play-btn">
+              <i class="fas fa-play"></i>
+            </div>
+          </div>
+          <div class="player-info">
+            <div class="player-title">Now Playing: Morning Devotion</div>
+            <div class="player-status">Live • 2.5K Listeners</div>
+          </div>
+        </div>
+        
+        <div class="hero-buttons">
+          <button class="btn btn-primary"><i class="fas fa-headphones"></i> Listen Live</button>
+         <a href="donate.html"> <button class="btn btn-secondary"><i class="fas fa-donate"></i> Donate Now</button></a>
+          <a href="bookings.html"><button class="btn btn-secondary"><i class="fas fa-bullhorn"></i> Advertise With Us</button></a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Daily Scripture -->
+    <section class="scripture-section">
+      <h2><i class="fas fa-bible"></i> Daily Scripture</h2>
+      <div class="scripture-text">"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future."</div>
+      <div class="scripture-ref">Jeremiah 29:11</div>
+    </section>
+
+    <!-- Live Now Section -->
+    <section class="live-now">
+      <div class="live-badge">LIVE NOW</div>
+      <div class="current-program">
+        <div class="program-title">Morning Devotion</div>
+        <div class="program-host">Host: Apostle Trice Shumbusho</div>
+      </div>
+      <div class="upcoming-programs">
+        <div class="upcoming-title">Upcoming Programs</div>
+        <ul class="upcoming-list">
+          <li>09:00 AM - Apostolic Table</li>
+          <li>11:00 AM - Open Heaven</li>
+          <li>01:00 PM - Save My Marriage</li>
+              Wagalatia by jedida cossem,matilda mlay na Christopher kimaro
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- Sermon Highlights -->
+    <section class="sermon-highlights">
+      <h2 class="section-title">Sermon Highlights</h2>
+      <div class="cards">
+        <div class="sermon-card">
+          <img src="./img/h.jpg" alt="Sermon Thumbnail" class="sermon-thumbnail">
+          <div class="sermon-content">
+            <h3 class="sermon-title">The Power of Faith in Difficult Times</h3>
+            <div class="sermon-preacher">Preacher: Apostle Trice Shumbusho</div>
+            <button><i class="fas fa-play"></i> Listen Now</button>
+          </div>
+        </div>
+        
+        <div class="sermon-card">
+          <img src="./img/j.jpg" alt="Sermon Thumbnail" class="sermon-thumbnail">
+          <div class="sermon-content">
+            <h3 class="sermon-title">Building a Godly Family</h3>
+            <div class="sermon-preacher">Preacher: Matilda Mlay</div>
+            <button><i class="fas fa-play"></i> Listen Now</button>
+          </div>
+        </div>
+        
+        <div class="sermon-card">
+          <img src="./img/e.jpg" alt="Sermon Thumbnail" class="sermon-thumbnail">
+          <div class="sermon-content">
+            <h3 class="sermon-title">Walking in Divine Purpose</h3>
+            <div class="sermon-preacher">Preacher: Pastor Benard Mang'eni</div>
+            <button><i class="fas fa-play"></i> Listen Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonies Slider -->
+    <section class="testimonies">
+      <h2 class="section-title">Listeners' Testimonies</h2>
+      <div class="testimony-slider">
+        <div class="testimony">
+          <div class="testimony-text">"Through Zion Impact FM, I found hope during my darkest moments. The prayers and teachings transformed my life completely."</div>
+          <div class="testimony-author">- Sarah M., Dar es Salaam</div>
+        </div>
+        <div class="slider-controls">
+          <div class="slider-dot active"></div>
+          <div class="slider-dot"></div>
+          <div class="slider-dot"></div>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 20px;">
+        <button><i class="fas fa-plus"></i> Submit Your Testimony</button>
+      </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+      <h2 class="section-title">Book With Us</h2>
+      <p>Reach thousands of listeners through our platform</p>
+      <div class="booking-options">
+        <div class="booking-option">
+          <i class="fas fa-ad"></i>
+          <h3>Business Advertisements</h3>
+          <p>Promote your business to our growing audience</p>
+          <button>Book Now</button>
+        </div>
+        
+        <div class="booking-option">
+          <i class="fas fa-microphone"></i>
+          <h3>Preaching Sessions</h3>
+          <p>Share God's word with our listeners</p>
+          <button>Book Now</button>
+        </div>
+        
+        <div class="booking-option">
+          <i class="fas fa-bullhorn"></i>
+          <h3>Special Announcements</h3>
+          <p>Birthdays, weddings, and other celebrations</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- News & Events -->
+    <section class="news-events">
+      <h2 class="section-title">News & Events</h2>
+      <div class="events-grid">
+        <div class="event-card">
+          <div class="event-date">June 15, 2025</div>
+          <div class="event-content">
+            <h3 class="event-title">Annual Revival Conference</h3>
+            <div class="event-type">Conference</div>
+            <p>Join us for 3 days of powerful worship, teaching, and prayer.</p>
+            <button>Learn More</button>
+          </div>
+        </div>
+        
+        <div class="event-card">
+          <div class="event-date">July 5, 2025</div>
+          <div class="event-content">
+            <h3 class="event-title">Youth Empowerment Summit</h3>
+            <div class="event-type">Youth Event</div>
+            <p>Equipping the next generation for spiritual leadership.</p>
+            <button>Learn More</button>
+          </div>
+        </div>
+        
+        <div class="event-card">
+          <div class="event-date">August 20, 2025</div>
+          <div class="event-content">
+            <h3 class="event-title">Community Outreach</h3>
+            <div class="event-type">Outreach</div>
+            <p>Bringing hope and practical help to our local community.</p>
+            <button>Learn More</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donate Section -->
+    <section class="donate-section">
+      <h2 class="section-title">Support Our Ministry</h2>
+      <p>Your donations help us continue spreading the Gospel and impacting nations</p>
+      <div class="donate-methods">
+        <div class="donate-method">
+          <i class="fas fa-mobile-alt"></i>
+          <h3>Mobile Money</h3>
+          <p>M-Pesa: 0755 123 456</p>
+          <p>Airtel Money: 0789 123 456</p>
+        </div>
+        
+        <div class="donate-method">
+          <i class="fas fa-university"></i>
+          <h3>Bank Transfer</h3>
+          <p>CRDB Bank</p>
+          <p>Account: 015 123 4567 890</p>
+        </div>
+        
+        <div class="donate-method">
+          <i class="fas fa-hand-holding-heart"></i>
+          <h3>Become a Partner</h3>
+          <p>Join our monthly partnership program</p>
+          <button>Learn More</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Media Feed -->
+    <section class="social-feed">
+      <h2 class="section-title">Connect With Us</h2>
+      <div class="social-grid">
+        <div class="social-card facebook">
+          <i class="fab fa-facebook"></i>
+          <h3>Facebook</h3>
+          <p>Follow us for live streams and updates</p>
+          <button>Follow Now</button>
+        </div>
+        
+        <div class="social-card youtube">
+          <i class="fab fa-youtube"></i>
+          <h3>YouTube</h3>
+          <p>Watch our programs and sermons</p>
+          <button>Subscribe</button>
+        </div>
+        
+        <div class="social-card instagram">
+          <i class="fab fa-instagram"></i>
+          <h3>Instagram</h3>
+          <p>Daily inspiration and updates</p>
+          <button>Follow Now</button>
+        </div>
+        
+        <div class="social-card tiktok">
+          <i class="fab fa-tiktok"></i>
+          <h3>TikTok</h3>
+          <p>Short inspirational videos</p>
+          <button>Follow Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+      <h2>About Zion Impact FM</h2>
+      <p>Zion Impact FM 100.1 is a Christian radio station under Zion City Church, dedicated to spreading the Gospel through media. Our vision is "Seeking God to Impact Nations" through evangelism, digital ministry, discipleship, community uplifting, and media outreach.</p>
+      <p>We broadcast 24/7 with programs that inspire, educate, and transform lives. Our presenters include renowned ministers like Apostle Trice Shumbusho, Pastor Benard Mang'eni, Matilda Mlay, and many others who bring God's word with power and authenticity.</p>
+    </section>
   </div>
 
-  <div class="card">
-    <h3>PODCAST</h3>
-    <div class="podcast-item">
-      <div class="play-icon">Play</div>
+  <!-- Floating Buttons -->
+  <div class="float-buttons">
+    <a href="https://wa.me/255123456789" target="_blank" class="whatsapp-float">
+      <i class="fab fa-whatsapp"></i>
+      <span>Chat with us</span>
+    </a>
+    <a href="mailto:zionimpactfm@gmail.com" target="_blank" class="email-float">
+      <i class="fas fa-envelope"></i>
+      <span>Email us</span>
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-links">
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Programs</a></li>
+            <li><a href="#">Sermons</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="#">Testimonies</a></li>
+            <li><a href="#">Bookings</a></li>
+            <li><a href="#">Donate</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Contact Info</h3>
+          <ul>
+            <li><i class="fas fa-phone"></i> +255 123 456 789</li>
+            <li><i class="fas fa-envelope"></i> zionimpactfm@gmail.com</li>
+            <li><i class="fas fa-map-marker-alt"></i> Arusha, Tanzania</li>
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h3>Service Times</h3>
+          <ul>
+            <li>Sunday Service: 9:00 AM</li>
+            <li>Bible Study: Wed 7:00 PM</li>
+            <li>Prayer Meeting: Fri 6:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+      
+      <p>© 2025 Zion Impact FM 100.1 — All Rights Reserved</p>
+      <p>"Seeking God to Impact Nations" - Zion City Church</p>
     </div>
-  </div>
+  </footer>
 
-  <div class="card">
-    <h3>PHOTO GALLERY</h3>
-    <div class="gallery-grid">
-      <div class="gallery-item" style="background-image:url('shallow-focus-shot-male-praying.jpg');"></div>
-      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80');"></div>
-      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1574169208507-84376144848b?auto=format&fit=crop&w=800&q=80');"></div>
-      <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80');"></div>
-    </div>
-  </div>
-</div>
+  <script>
+    // Simple script for the play button
+    document.querySelectorAll('button').forEach(button => {
+      if (button.textContent.includes('Listen Live') || button.textContent.includes('Play Now')) {
+        button.addEventListener('click', function() {
+          alert('Starting live stream...');
+        });
+      }
+      
+      if (button.textContent.includes('Book Now')) {
+        button.addEventListener('click', function() {
+          alert('Redirecting to booking form...');
+        });
+      }
+      
+      if (button.textContent.includes('Submit Your Testimony')) {
+        button.addEventListener('click', function() {
+          alert('Redirecting to testimony submission form...');
+        });
+      }
+    });
 
-<div class="container interactive-blog">
-  <div class="card">
-    <h3>INTERACT</h3>
-    <button class="btn-interactive">Prayer Request</button>
-    <button class="btn-interactive">Contact Us</button>
-  </div>
+    // Radio player functionality
+    const playBtn = document.querySelector('.play-btn');
+    let isPlaying = false;
+    
+    playBtn.addEventListener('click', function() {
+      isPlaying = !isPlaying;
+      const icon = playBtn.querySelector('i');
+      
+      if (isPlaying) {
+        icon.classList.remove('fa-play');
+        icon.classList.add('fa-pause');
+        document.querySelector('.player-title').textContent = 'Now Playing: Morning Devotion';
+      } else {
+        icon.classList.remove('fa-pause');
+        icon.classList.add('fa-play');
+        document.querySelector('.player-title').textContent = 'Paused: Morning Devotion';
+      }
+    });
 
-  <div class="card">
-    <h3>BLOG UPDATES</h3>
-    <div class="blog-post">
-      <h4>Finding Peace in Turbulent Times</h4>
-      <p>Discover how faith and worship can restore peace in your heart and home.</p>
-    </div>
-    <div class="blog-post">
-      <h4>Faith Beyond Limits</h4>
-      <p>Learn the secret to building unshakeable belief that overcomes every obstacle.</p>
-    </div>
-    <button class="donate-btn">Support Our Mission</button>
-  </div>
-</div>
-
-<footer>
-  <div class="footer-links">
-    <a href="index.html">Home</a> |
-    <a href="prog.html">Programs</a> |
-    <a href="#">About</a> |
-    <a href="donate.html">Donate</a>
-  </div>
-  <p style="margin-top:1rem;">© 2025 Zion Impacting FM Radio — Inspiring Lives Globally.</p>
-</footer>
-
-<script>
-  // Mobile menu toggle
-  const menuToggle = document.getElementById('menu-toggle');
-  const navLinks   = document.getElementById('nav-links');
-  menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-  });
-</script>
-
+    // Testimony slider functionality
+    const dots = document.querySelectorAll('.slider-dot');
+    dots.forEach(dot => {
+      dot.addEventListener('click', function() {
+        dots.forEach(d => d.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
